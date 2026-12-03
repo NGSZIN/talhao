@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Talhão</title>
+  <meta name="description" content="Planner gratuito para universitários: prazos, Modo Dia Corrido e dia de estudo de Cálculo. Bônus do curso Cálculo de Ressaca.">
+  <meta name="theme-color" content="#1f7a45">
+  <link rel="icon" type="image/svg+xml" href="img/icone.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <div class="brand">
+        <img class="logo-claro" src="img/logo.svg" width="580" height="240" alt="Talhão: um bloco de cada vez">
+        <img class="logo-escuro" src="img/logo-escuro.svg" width="580" height="240" alt="Talhão: um bloco de cada vez">
+      </div>
+      <div class="greet-bar" id="greet-bar"></div>
+      <h1 id="title"></h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="top-btns">
+      <button class="tg" id="help-btn" title="Como usar o Talhão" aria-label="Como usar o Talhão">?</button>
+      <button class="tg" id="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button id="t-inicio">Início <span class="badge-cnt" id="urg-cnt" hidden>0</span></button>
+    <button id="t-planner">Agenda</button>
+    <button id="t-pensamentos"><span class="lbl-long">Pensamentos</span><span class="lbl-short">Ideias</span></button>
+    <button id="t-treino">Treino</button>
+    <button id="t-financas">Finanças</button>
+  </nav>
+
+  <!-- ABA INÍCIO -->
+  <section id="v-inicio">
+    <div class="bk-banner" id="bk-banner" hidden>
+      <span>💾 <span id="bk-banner-tx"></span></span>
+      <div class="btn-group">
+        <button type="button" class="pri" id="bk-banner-exp">Exportar agora</button>
+        <button type="button" class="sec" id="bk-banner-later">Depois</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Radar de prazos</h2>
+        <div class="btn-group">
+          <button type="button" class="sec" id="notif-btn">🔔 Ativar alertas</button>
+          <button type="button" class="pri" id="toggle-dl">+ Novo prazo</button>
+        </div>
+      </div>
+
+      <div class="alert-box" id="dl-alert" hidden></div>
+
+      <form class="dl-form" id="dl-form" hidden>
+        <div class="dl-row">
+          <input type="text" id="dl-title" placeholder="Ex.: Trabalho de Metodologia, Prova de Cálculo…" maxlength="100" required>
+        </div>
+        <div class="dl-row">
+          <input type="date" id="dl-date" required>
+          <select id="dl-type">
+            <option value="trabalho">Trabalho / Relatório</option>
+            <option value="prova">Prova / Estudo</option>
+            <option value="lista">Lista de exercícios</option>
+            <option value="apresentacao">Apresentação / Seminário</option>
+            <option value="projeto">Projeto prático / Código</option>
+            <option value="outro">Outra atividade</option>
+          </select>
+          <button type="submit" class="pri">Salvar prazo</button>
+        </div>
+        <div class="sub hint-text">Ao salvar, criamos automaticamente micro-passos de 15 min para ajudar você a começar sem travar.</div>
+      </form>
+
+      <div id="dl-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Cotação</h2>
+      <div class="usd">
+        <div>
+          <div class="lab">Dólar hoje (USD/BRL)</div>
+          <div class="val" id="usdv"></div>
+          <div class="sub usd-note" id="usdn"></div>
+        </div>
+        <div class="usd-actions">
+          <button type="button" id="usd-ref" title="Atualizar cotação">↻ Atualizar</button>
+          <a href="https://www.google.com/finance/quote/USD-BRL" target="_blank" rel="noopener">Gráfico ↗</a>
+        </div>
+      </div>
+      <div class="stale" id="stale" hidden></div>
+    </div>
+
+    <div class="card" id="backup-card">
+      <div class="card-head">
+        <h2>💾 Seus dados e backup</h2>
+        <button type="button" class="mini" id="bk-help">Como funciona?</button>
+      </div>
+      <div class="sub backup-sub">O Talhão não tem conta nem nuvem: tudo fica salvo <b>só neste navegador, neste aparelho</b>. Exporte um arquivo de backup toda semana e guarde no Drive, e-mail ou WhatsApp. Para trocar de celular, é só importar esse arquivo no novo.</div>
+      <div class="bk-status" id="bk-status"></div>
+      <div class="bk-actions">
+        <button type="button" class="pri" id="exp-json">⬇ Exportar backup</button>
+        <button type="button" class="sec" id="imp-json">⬆ Importar backup</button>
+        <input type="file" id="imp-file" hidden>
+      </div>
+      <div class="bk-msg" id="bk-msg" hidden></div>
+    </div>
+
+    <div class="card"><h2>Economia</h2><div id="n-eco"></div></div>
+    <div class="card"><h2>Mato Grosso</h2><div id="n-mt"></div></div>
+    <div class="card"><h2>Agro</h2><div id="n-agro"></div></div>
+  </section>
+
+  <!-- ABA PLANNER -->
+  <section id="v-planner" hidden>
+    <div class="rush-bar" id="rush-bar">
+      <div>
+        <div class="rush-title">⚡ Modo Dia Corrido</div>
+        <div class="rush-desc" id="rush-desc">Filtra só as 3 prioridades do dia e libera o timer de sprints curtos para você vencer a preguiça.</div>
+      </div>
+      <button type="button" class="pri" id="rush-toggle">Ativar</button>
+    </div>
+
+    <!-- VISÃO MODO DIA CORRIDO -->
+    <div id="rush-view" hidden>
+      <div class="card">
+        <h2>Sprint de foco rápido</h2>
+        <div class="timer-box">
+          <div class="timer-presets" id="timer-presets">
+            <button type="button" class="t-preset on" data-min="15">15 min · Só começar</button>
+            <button type="button" class="t-preset" data-min="25">25 min · Foco</button>
+            <button type="button" class="t-preset" data-min="45">45 min · Intenso</button>
+            <button type="button" class="t-preset" data-min="5">5 min · Pausa</button>
+          </div>
+          <div class="timer-clock" id="timer-disp">15:00</div>
+          <div class="timer-focus-lbl" id="timer-focus-lbl">Escolha uma prioridade abaixo ou dê play para começar</div>
+          <div class="timer-btns">
+            <button type="button" class="pri" id="timer-start">▶ Iniciar sprint</button>
+            <button type="button" class="sec" id="timer-reset">↺ Resetar</button>
+          </div>
+          <div class="timer-done-banner" id="timer-done-banner" hidden>
+            <div class="done-banner-title">🎉 Bloco concluído! Mais um passo fora do caminho.</div>
+            <div class="done-banner-actions">
+              <button type="button" class="pri" id="timer-complete-task" hidden>✓ Concluir tarefa focada</button>
+              <button type="button" class="sec" id="timer-start-break">☕ Fazer pausa de 5 min</button>
+            </div>
+          </div>
+        </div>
+
+        <h2>As 3 prioridades inegociáveis (<span id="rush-day-lbl">hoje</span>)</h2>
+        <div class="bar"><div id="rush-prog"></div></div>
+        <div class="sub prog-sub" id="rush-progtx"></div>
+
+        <div class="tpl" id="tpl-box">
+          <div class="tpl-head">
+            <b>📐 Modelo pronto: dia de estudo de Cálculo</b>
+            <span class="sub">5 blocos curtos, cerca de 1h30 com pausas. As 3 primeiras aparecem já; as outras surgem conforme você conclui.</span>
+          </div>
+          <div class="add no-mb">
+            <input type="text" id="tpl-tema" maxlength="40" placeholder="Tema de hoje (ex.: limites, derivadas…)">
+            <button type="button" class="pri" id="tpl-add">Montar meu dia</button>
+          </div>
+          <div class="tpl-done" id="tpl-done" hidden></div>
+        </div>
+
+        <div class="add">
+          <input type="text" id="rush-nt" placeholder="Adicionar algo urgente para hoje…" maxlength="120">
+          <button type="button" class="pri" id="rush-addt">Adicionar</button>
+        </div>
+
+        <div id="rush-tasks"></div>
+        <div class="rush-hidden-note" id="rush-hidden-note" hidden></div>
+      </div>
+    </div>
+
+    <!-- VISÃO PLANNER COMPLETO -->
+    <div id="full-planner-view">
+      <div class="card">
+        <div class="wk">
+          <button class="nav" id="prev" aria-label="Semana anterior">‹</button>
+          <div class="days" id="days"></div>
+          <button class="nav" id="next" aria-label="Próxima semana">›</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tarefas do dia</h2>
+        <div class="bar"><div id="prog"></div></div>
+        <div class="sub prog-sub" id="progtx"></div>
+        <div class="add">
+          <input type="text" id="nt" placeholder="Nova tarefa…" maxlength="120">
+          <select id="np">
+            <option value="2">Alta</option>
+            <option value="1" selected>Média</option>
+            <option value="0">Baixa</option>
+          </select>
+          <button class="pri" id="addt">Adicionar</button>
+        </div>
+        <div id="tasks"></div>
+      </div>
+
+      <div class="card">
+        <h2>Hábitos da semana</h2>
+        <div class="add">
+          <input type="text" id="nh" placeholder="Novo hábito (ex.: beber água)…" maxlength="60">
+          <button class="pri" id="addh">Adicionar</button>
+        </div>
+        <div class="hscroll"><div id="habits"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Anotações do dia</h2>
+        <textarea id="notes" placeholder="Ideias, lembretes, como foi o dia…"></textarea>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABA PENSAMENTOS LIVRES -->
+  <section id="v-pensamentos" hidden>
+    <div class="card">
+      <h2>Pensamentos livres</h2>
+      <div class="sub thoughts-sub">Surgiu uma ideia fora da caixa ou um insight aleatório? Jogue aqui rápido para não perder o foco agora e revisar depois.</div>
+      <textarea id="th-text" class="th-textarea" placeholder="Escreva livremente o que passou pela cabeça… (Ctrl + Enter para salvar)"></textarea>
+      <div class="add no-mb">
+        <select id="th-tag">
+          <option value="Fora da caixa">💡 Fora da caixa</option>
+          <option value="Projeto">🚀 Projeto / Ideia</option>
+          <option value="Estudo">📚 Faculdade / Estudo</option>
+          <option value="Reflexão">🧠 Reflexão</option>
+          <option value="Geral">📝 Nota rápida</option>
+        </select>
+        <button type="button" class="pri" id="th-add">Guardar pensamento</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Caixa de ideias (<span id="th-count">0</span>)</h2>
+      </div>
+      <div class="add">
+        <input type="text" id="th-search" placeholder="Buscar nos pensamentos salvos…">
+      </div>
+      <div class="chips" id="th-filters">
+        <button type="button" class="chip on" data-f="all">Todos</button>
+        <button type="button" class="chip" data-f="star">⭐ Favoritos</button>
+        <button type="button" class="chip" data-f="Fora da caixa">💡 Fora da caixa</button>
+        <button type="button" class="chip" data-f="Projeto">🚀 Projeto</button>
+        <button type="button" class="chip" data-f="Estudo">📚 Estudo</button>
+        <button type="button" class="chip" data-f="Reflexão">🧠 Reflexão</button>
+        <button type="button" class="chip" data-f="Geral">📝 Nota rápida</button>
+      </div>
+      <div id="th-list"></div>
+    </div>
+  </section>
+  <!-- ABA TREINO -->
+  <section id="v-treino" hidden>
+    <div class="card">
+      <div class="wk-head">
+        <button type="button" class="nav" id="tr-prev" aria-label="Semana anterior">‹</button>
+        <h2 id="tr-week-lbl">Esta semana</h2>
+        <button type="button" class="nav" id="tr-next" aria-label="Próxima semana">›</button>
+      </div>
+      <div class="tr-days" id="tr-days"></div>
+      <div class="stats">
+        <div><div class="stat-v" id="tr-count">0</div><div class="stat-l">treinos</div></div>
+        <div><div class="stat-v" id="tr-mins">0 min</div><div class="stat-l">em movimento</div></div>
+        <div><div class="stat-v" id="tr-active">0</div><div class="stat-l">dias ativos</div></div>
+      </div>
+      <div class="goal-row">
+        <span>Meta da semana:</span>
+        <button type="button" class="mini" id="tr-goal-dec" aria-label="Diminuir meta">−</button>
+        <b id="tr-goal">3</b>
+        <button type="button" class="mini" id="tr-goal-inc" aria-label="Aumentar meta">+</button>
+        <span>treinos</span>
+      </div>
+      <div class="bar"><div id="tr-prog"></div></div>
+      <div class="sub prog-sub" id="tr-progtx"></div>
+    </div>
+
+    <div class="card">
+      <h2>Registrar treino</h2>
+      <form class="stack-form" id="tr-form">
+        <div class="add no-mb">
+          <select id="tr-type" aria-label="Tipo de treino">
+            <option value="Musculação">🏋️ Musculação</option>
+            <option value="Corrida">🏃 Corrida</option>
+            <option value="Caminhada">🚶 Caminhada</option>
+            <option value="Bike">🚴 Bike</option>
+            <option value="Futebol">⚽ Futebol</option>
+            <option value="Funcional">🤸 Funcional</option>
+            <option value="Alongamento">🧘 Alongamento / Yoga</option>
+            <option value="Outro">💪 Outro</option>
+          </select>
+          <input type="date" id="tr-date" required aria-label="Data do treino">
+        </div>
+        <div class="add no-mb">
+          <input type="number" id="tr-min" inputmode="numeric" min="1" max="600" placeholder="Minutos" required aria-label="Duração em minutos">
+          <select id="tr-int" aria-label="Intensidade">
+            <option value="Leve">Leve</option>
+            <option value="Moderado" selected>Moderado</option>
+            <option value="Intenso">Intenso</option>
+          </select>
+        </div>
+        <input type="text" id="tr-note" maxlength="120" placeholder="O que fez? Ex.: peito e tríceps, 5 km no parque…">
+        <button type="submit" class="pri">Salvar treino</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Treinos da semana</h2>
+      <div id="tr-list"></div>
+    </div>
+  </section>
+
+  <!-- ABA FINANÇAS -->
+  <section id="v-financas" hidden>
+    <div class="card">
+      <div class="wk-head">
+        <button type="button" class="nav" id="fn-prev" aria-label="Mês anterior">‹</button>
+        <h2 id="fn-month-lbl">Mês</h2>
+        <button type="button" class="nav" id="fn-next" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="fn-balance">
+        <div class="lab">Saldo do mês</div>
+        <div class="fn-saldo" id="fn-saldo">R$ 0,00</div>
+      </div>
+      <div class="stats two">
+        <div><div class="stat-v in" id="fn-in">R$ 0,00</div><div class="stat-l">entradas</div></div>
+        <div><div class="stat-v out" id="fn-out">R$ 0,00</div><div class="stat-l">gastos</div></div>
+      </div>
+      <div class="bar"><div id="fn-prog"></div></div>
+      <div class="sub prog-sub" id="fn-progtx"></div>
+    </div>
+
+    <div class="card">
+      <h2>Novo lançamento</h2>
+      <form class="stack-form" id="fn-form">
+        <div class="seg" role="group" aria-label="Tipo de lançamento">
+          <button type="button" class="seg-b on" data-kind="out">Gasto</button>
+          <button type="button" class="seg-b" data-kind="in">Entrada</button>
+        </div>
+        <input type="text" id="fn-desc" maxlength="80" placeholder="Descrição. Ex.: Mercado, Bolsa do estágio…" required>
+        <div class="add no-mb">
+          <input type="text" id="fn-val" inputmode="decimal" placeholder="Valor (R$)" required aria-label="Valor em reais">
+          <input type="date" id="fn-date" required aria-label="Data">
+        </div>
+        <select id="fn-cat" aria-label="Categoria"></select>
+        <button type="submit" class="pri">Salvar lançamento</button>
+        <div class="fn-err" id="fn-err" hidden></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Gastos por categoria</h2>
+      <div id="fn-cats"></div>
+    </div>
+
+    <div class="card">
+      <h2>Lançamentos do mês</h2>
+      <div id="fn-list"></div>
+    </div>
+  </section>
+</main>
+
+<!-- BOAS-VINDAS -->
+<div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wl-title">
+  <div class="wl-box">
+    <div class="wl-step">
+      <div class="wl-emoji">🌱</div>
+      <h2 id="wl-title">Bem-vindo ao Talhão!</h2>
+      <p>Este é o seu bônus do curso <b>Cálculo de Ressaca</b>: um planner simples pra organizar a faculdade <b>um bloco de cada vez</b>, sem cadastro e de graça.</p>
+      <label class="wl-label" for="wl-name">Como podemos te chamar?</label>
+      <input type="text" id="wl-name" maxlength="40" placeholder="Seu nome (opcional)" autocomplete="given-name">
+      <p class="wl-small">Dica: no celular, use “Adicionar à tela inicial” no menu do navegador para abrir o Talhão como um app.</p>
+    </div>
+
+    <div class="wl-step" hidden>
+      <div class="wl-emoji">🧭</div>
+      <h2>Onde fica cada coisa</h2>
+      <ul class="wl-list">
+        <li><b>Início</b>: o Radar de prazos. Cadastre a data da sua prova de Cálculo e o app quebra o estudo em micro-passos de 15 min.</li>
+        <li><b>Agenda</b>: tarefas do dia e hábitos. O botão <b>⚡ Modo Dia Corrido</b> mostra só 3 prioridades e um timer de foco.</li>
+        <li><b>Ideias</b>: anote dúvidas da aula para levar ao professor ou rever no vídeo depois.</li>
+        <li><b>Treino</b> e <b>Finanças</b>: pra cuidar do corpo e do bolso também.</li>
+      </ul>
+      <button type="button" class="sec wl-wide" id="go-rush">⚡ Experimentar o dia de estudo de Cálculo</button>
+    </div>
+
+    <div class="wl-step" hidden>
+      <div class="wl-emoji">💾</div>
+      <h2>Seus dados ficam só aqui</h2>
+      <p>O Talhão não tem login nem nuvem. Tudo o que você anota fica guardado <b>neste navegador, neste aparelho</b>. Isso quer dizer:</p>
+      <ul class="wl-list">
+        <li>Se limpar os dados do navegador, trocar de celular ou usar aba anônima, as anotações não vão junto.</li>
+        <li>No iPhone, o Safari pode apagar dados de sites que você não abre há algumas semanas.</li>
+      </ul>
+      <p><b>A solução é o backup:</b> em <b>Início → Seus dados e backup</b>, toque em <b>Exportar backup</b> uma vez por semana. Sai um arquivo <code>.json</code>; mande ele pro seu e-mail, Drive ou WhatsApp. Para recuperar, toque em <b>Importar backup</b> e escolha o arquivo.</p>
+      <button type="button" class="sec wl-wide" id="wl-import">Já tenho um backup: importar agora</button>
+    </div>
+
+    <div class="wl-foot">
+      <div class="wl-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="btn-group">
+        <button type="button" class="sec" id="wl-skip">Pular</button>
+        <button type="button" class="sec" id="wl-back" hidden>Voltar</button>
+        <button type="button" class="pri" id="wl-next">Próximo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="data/news.js"></script>
+<script src="js/home.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/thoughts.js"></script>
+<script src="js/treino.js"></script>
+<script src="js/financas.js"></script>
+<script src="js/boasvindas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
