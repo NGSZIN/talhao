@@ -11,6 +11,7 @@
   };
 
   var kind = "out";
+  var editId = null; /* lançamento em edição */
   var now = new Date();
   var month = { y: now.getFullYear(), m: now.getMonth() }; /* mês exibido */
 
@@ -123,15 +124,55 @@
     $("fn-list").innerHTML = list
       .map(function (f) {
         return (
-          '<div class="t fn-item">' +
+          '<div class="t fn-item' + (f.id === editId ? " editing" : "") + '">' +
           '<div class="fn-info"><b>' + Store.esc(f.desc) + "</b>" +
           '<div class="tr-meta">' + Store.fd(f.date).slice(0, 5) + " · " + Store.esc(f.cat) + "</div></div>" +
           '<div class="fn-val ' + (f.kind === "in" ? "in" : "out") + '">' + (f.kind === "in" ? "+ " : "− ") + brl(f.cents) + "</div>" +
+          '<button type="button" class="x" data-fn-edit="' + f.id + '" title="Editar lançamento" aria-label="Editar lançamento">✎</button>' +
           '<button type="button" class="x" data-fn-x="' + f.id + '" title="Excluir lançamento" aria-label="Excluir lançamento">×</button>' +
           "</div>"
         );
       })
       .join("");
+  }
+
+  function centsToText(c) {
+    return (c / 100).toFixed(2).replace(".", ",");
+  }
+
+  function clearForm() {
+    editId = null;
+    $("fn-form").classList.remove("editing");
+    $("fn-form-title").textContent = "Novo lançamento";
+    $("fn-submit").textContent = "Salvar lançamento";
+    $("fn-cancel").hidden = true;
+    $("fn-desc").value = "";
+    $("fn-val").value = "";
+    showErr("");
+  }
+
+  function startEdit(f) {
+    editId = f.id;
+    setKind(f.kind);
+    /* Categoria antiga que não está mais na lista continua disponível */
+    if (CATS[f.kind].indexOf(f.cat) < 0) {
+      var o = document.createElement("option");
+      o.value = f.cat;
+      o.textContent = f.cat;
+      $("fn-cat").appendChild(o);
+    }
+    $("fn-cat").value = f.cat;
+    $("fn-desc").value = f.desc;
+    $("fn-val").value = centsToText(f.cents);
+    $("fn-date").value = f.date;
+    $("fn-form").classList.add("editing");
+    $("fn-form-title").textContent = "Editar lançamento";
+    $("fn-submit").textContent = "Salvar alterações";
+    $("fn-cancel").hidden = false;
+    showErr("");
+    render();
+    $("fn-form").closest(".card").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("fn-val").focus({ preventScroll: true });
   }
 
   function init() {
@@ -152,6 +193,22 @@
       if (!(cents > 0)) return showErr("Valor inválido. Use, por exemplo, 25,90.");
       if (!date) return showErr("Escolha a data.");
       showErr("");
+      var editing = editId && S.finances.find(function (x) {
+        return x.id === editId;
+      });
+      if (editing) {
+        editing.kind = kind;
+        editing.desc = desc;
+        editing.cents = cents;
+        editing.cat = $("fn-cat").value;
+        editing.date = date;
+        Store.save();
+        var ed = Store.parseDate(date);
+        month = { y: ed.getFullYear(), m: ed.getMonth() };
+        clearForm();
+        render();
+        return;
+      }
       S.finances.push({
         id: Store.uid(),
         kind: kind,
@@ -169,7 +226,26 @@
       render();
     };
 
+    $("fn-cancel").onclick = function () {
+      clearForm();
+      render();
+    };
+    $("fn-form").addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && editId) {
+        clearForm();
+        render();
+      }
+    });
+
     $("fn-list").onclick = function (e) {
+      var edb = e.target.closest("[data-fn-edit]");
+      if (edb) {
+        var tf = S.finances.find(function (x) {
+          return x.id === edb.getAttribute("data-fn-edit");
+        });
+        if (tf) startEdit(tf);
+        return;
+      }
       var b = e.target.closest("[data-fn-x]");
       if (!b) return;
       var id = b.getAttribute("data-fn-x");
@@ -180,6 +256,7 @@
       S.finances = S.finances.filter(function (x) {
         return x.id !== id;
       });
+      if (editId === id) clearForm();
       Store.save();
       render();
     };
@@ -204,5 +281,10 @@
     render();
   }
 
-  global.PlannerFinancas = { init: init, render: render, parseValue: parseValue };
+  function reset() {
+    clearForm();
+    render();
+  }
+
+  global.PlannerFinancas = { init: init, render: render, reset: reset, parseValue: parseValue };
 })(window);

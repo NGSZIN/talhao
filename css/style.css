@@ -1222,3 +1222,10 @@ body.wl-open { overflow: hidden; }
 .wl-box { overflow: hidden; }
 .wl-step { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
 .wl-foot { flex: none; }
+
+/* Edição de treinos e lançamentos */
+.form-btns { display: flex; gap: 8px; }
+.form-btns button { flex: 1; }
+.stack-form.editing { border-left: 4px solid var(--ac); padding-left: 10px; }
+.tr-item.editing, .fn-item.editing { background: var(--acs); border-radius: 10px; }
+.tr-item .x, .fn-item .x { flex: none; }
