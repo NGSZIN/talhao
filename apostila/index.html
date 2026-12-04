@@ -315,7 +315,7 @@
           <li class="bonus"><div>Bônus: planner Talhão <span class="vital">Acesso vitalício</span><small>Seu para sempre, sem mensalidade. Já vem com o cronograma de 14 dias até a prova.</small></div></li>
         </ul>
         <div class="valor">
-          <div class="de">De <s class="js-preco-de preencher">R$ 00,00</s> por</div>
+          <div class="de"><span class="js-de-linha">De <s class="js-preco-de preencher">R$ 00,00</s> por</span><span class="js-so-por" hidden>Por apenas</span></div>
           <div class="por js-preco preencher">R$ 00,00</div>
           <div class="obs">Pagamento único · sem mensalidade</div>
         </div>
@@ -356,7 +356,7 @@
 <script>
   // ▼ Preencha aqui
   var CHECKOUT = "";   // link do checkout da Kiwify
-  var PRECO = "";      // ex.: "R$ 19,90"
+  var PRECO = "R$ 19,99";
   var PRECO_DE = "";   // ex.: "R$ 39,90" (deixe vazio para não mostrar)
   // Prints REAIS de alunos (com autorização). Ex.: ["img/prints/1.jpg", "img/prints/2.jpg"]
   var PRINTS = [];
@@ -371,6 +371,10 @@
   }
   preenche(".js-preco", PRECO);
   preenche(".js-preco-de", PRECO_DE);
+  if (!PRECO_DE) {
+    document.querySelectorAll(".js-preco-de, .js-de-linha").forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll(".js-so-por").forEach(function (el) { el.hidden = false; });
+  }
   if (PRECO) document.querySelector(".js-preco-fixa").textContent = PRECO;
   document.getElementById("ano").textContent = new Date().getFullYear();
 
