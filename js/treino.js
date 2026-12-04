@@ -17,6 +17,8 @@
     Outro: "💪"
   };
 
+  var editId = null; /* treino em edição */
+
   /* Segunda-feira da semana exibida */
   var weekStart = Store.monday(new Date());
 
@@ -112,18 +114,45 @@
         var d = Store.parseDate(w.date);
         var wd = d.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
         return (
-          '<div class="t tr-item">' +
+          '<div class="t tr-item' + (w.id === editId ? " editing" : "") + '">' +
           '<div class="tr-ic" aria-hidden="true">' + (ICON[w.type] || "💪") + "</div>" +
           '<div class="tr-info"><b>' + Store.esc(w.type) + "</b>" +
           '<div class="tr-meta">' + wd + ", " + Store.fd(w.date).slice(0, 5) + " · " + fmtMins(w.min) +
           " · " + Store.esc(w.int) + "</div>" +
           (w.note ? '<div class="tr-note">' + Store.esc(w.note) + "</div>" : "") +
           "</div>" +
+          '<button type="button" class="x" data-tr-edit="' + w.id + '" title="Editar treino" aria-label="Editar treino">✎</button>' +
           '<button type="button" class="x" data-tr-x="' + w.id + '" title="Excluir treino" aria-label="Excluir treino">×</button>' +
           "</div>"
         );
       })
       .join("");
+  }
+
+  function clearForm() {
+    editId = null;
+    $("tr-form").classList.remove("editing");
+    $("tr-form-title").textContent = "Registrar treino";
+    $("tr-submit").textContent = "Salvar treino";
+    $("tr-cancel").hidden = true;
+    $("tr-min").value = "";
+    $("tr-note").value = "";
+  }
+
+  function startEdit(w) {
+    editId = w.id;
+    $("tr-type").value = w.type;
+    $("tr-date").value = w.date;
+    $("tr-min").value = w.min;
+    $("tr-int").value = w.int;
+    $("tr-note").value = w.note || "";
+    $("tr-form").classList.add("editing");
+    $("tr-form-title").textContent = "Editar treino";
+    $("tr-submit").textContent = "Salvar alterações";
+    $("tr-cancel").hidden = false;
+    render();
+    $("tr-form").closest(".card").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("tr-min").focus({ preventScroll: true });
   }
 
   function setGoal(n) {
@@ -140,6 +169,21 @@
       var min = parseInt($("tr-min").value, 10);
       var date = $("tr-date").value;
       if (!date || !(min > 0)) return;
+      var editing = editId && S.workouts.find(function (x) {
+        return x.id === editId;
+      });
+      if (editing) {
+        editing.date = date;
+        editing.type = $("tr-type").value;
+        editing.min = Math.min(min, 600);
+        editing.int = $("tr-int").value;
+        editing.note = $("tr-note").value.trim();
+        Store.save();
+        weekStart = Store.monday(Store.parseDate(date));
+        clearForm();
+        render();
+        return;
+      }
       S.workouts.push({
         id: Store.uid(),
         date: date,
@@ -157,7 +201,26 @@
       render();
     };
 
+    $("tr-cancel").onclick = function () {
+      clearForm();
+      render();
+    };
+    $("tr-form").addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && editId) {
+        clearForm();
+        render();
+      }
+    });
+
     $("tr-list").onclick = function (e) {
+      var ed = e.target.closest("[data-tr-edit]");
+      if (ed) {
+        var tw = S.workouts.find(function (x) {
+          return x.id === ed.getAttribute("data-tr-edit");
+        });
+        if (tw) startEdit(tw);
+        return;
+      }
       var b = e.target.closest("[data-tr-x]");
       if (!b) return;
       var id = b.getAttribute("data-tr-x");
@@ -168,6 +231,7 @@
       S.workouts = S.workouts.filter(function (x) {
         return x.id !== id;
       });
+      if (editId === id) clearForm();
       Store.state.workouts = S.workouts;
       Store.save();
       render();
@@ -191,5 +255,10 @@
     render();
   }
 
-  global.PlannerTreino = { init: init, render: render };
+  function reset() {
+    clearForm();
+    render();
+  }
+
+  global.PlannerTreino = { init: init, render: render, reset: reset };
 })(window);

@@ -63,8 +63,8 @@
       Home.renderDeadlines();
       Daily.render();
       Thoughts.renderThoughts();
-      Treino.render();
-      Financas.render();
+      Treino.reset();
+      Financas.reset();
     }
   });
 

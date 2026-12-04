@@ -282,7 +282,7 @@
     </div>
 
     <div class="card">
-      <h2>Registrar treino</h2>
+      <h2 id="tr-form-title">Registrar treino</h2>
       <form class="stack-form" id="tr-form">
         <div class="add no-mb">
           <select id="tr-type" aria-label="Tipo de treino">
@@ -306,7 +306,10 @@
           </select>
         </div>
         <input type="text" id="tr-note" maxlength="120" placeholder="O que fez? Ex.: peito e tríceps, 5 km no parque…">
-        <button type="submit" class="pri">Salvar treino</button>
+        <div class="form-btns">
+          <button type="submit" class="pri" id="tr-submit">Salvar treino</button>
+          <button type="button" class="sec" id="tr-cancel" hidden>Cancelar</button>
+        </div>
       </form>
     </div>
 
@@ -337,7 +340,7 @@
     </div>
 
     <div class="card">
-      <h2>Novo lançamento</h2>
+      <h2 id="fn-form-title">Novo lançamento</h2>
       <form class="stack-form" id="fn-form">
         <div class="seg" role="group" aria-label="Tipo de lançamento">
           <button type="button" class="seg-b on" data-kind="out">Gasto</button>
@@ -349,7 +352,10 @@
           <input type="date" id="fn-date" required aria-label="Data">
         </div>
         <select id="fn-cat" aria-label="Categoria"></select>
-        <button type="submit" class="pri">Salvar lançamento</button>
+        <div class="form-btns">
+          <button type="submit" class="pri" id="fn-submit">Salvar lançamento</button>
+          <button type="button" class="sec" id="fn-cancel" hidden>Cancelar</button>
+        </div>
         <div class="fn-err" id="fn-err" hidden></div>
       </form>
     </div>
