@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Talhão</title>
-  <meta name="description" content="Planner gratuito para universitários: prazos, Modo Dia Corrido e dia de estudo de Cálculo. Bônus do curso Cálculo de Ressaca.">
+  <meta name="description" content="Planner gratuito para estudantes: prazos, Modo Dia Corrido, timer de foco, treino e finanças, um bloco de cada vez.">
   <meta name="theme-color" content="#1f7a45">
   <link rel="icon" type="image/svg+xml" href="img/icone.svg">
   <link rel="stylesheet" href="css/style.css">
@@ -58,7 +58,7 @@
 
       <form class="dl-form" id="dl-form" hidden>
         <div class="dl-row">
-          <input type="text" id="dl-title" placeholder="Ex.: Trabalho de Metodologia, Prova de Cálculo…" maxlength="100" required>
+          <input type="text" id="dl-title" placeholder="Ex.: Prova do concurso, inscrição, simulado…" maxlength="100" required>
         </div>
         <div class="dl-row">
           <input type="date" id="dl-date" required>
@@ -156,11 +156,11 @@
 
         <div class="tpl" id="tpl-box">
           <div class="tpl-head">
-            <b>📐 Modelo pronto: dia de estudo de Cálculo</b>
-            <span class="sub">5 blocos curtos, cerca de 1h30 com pausas. As 3 primeiras aparecem já; as outras surgem conforme você conclui.</span>
+            <b>📚 Modelo pronto: dia de estudo para concurso</b>
+            <span class="sub">5 blocos curtos, cerca de 1h20 com pausas. As 3 primeiras aparecem já; as outras surgem conforme você conclui.</span>
           </div>
           <div class="add no-mb">
-            <input type="text" id="tpl-tema" maxlength="40" placeholder="Tema de hoje (ex.: limites, derivadas…)">
+            <input type="text" id="tpl-tema" maxlength="40" placeholder="Norma de hoje (ex.: Lei 14.785/2023, SUASA…)">
             <button type="button" class="pri" id="tpl-add">Montar meu dia</button>
           </div>
           <div class="tpl-done" id="tpl-done" hidden></div>
@@ -378,7 +378,7 @@
     <div class="wl-step">
       <div class="wl-emoji">🌱</div>
       <h2 id="wl-title">Bem-vindo ao Talhão!</h2>
-      <p>Este é o seu bônus do curso <b>Cálculo de Ressaca</b>: um planner simples pra organizar a faculdade <b>um bloco de cada vez</b>, sem cadastro e de graça.</p>
+      <p>Este é o seu bônus: um planner simples pra organizar os estudos <b>um bloco de cada vez</b>, sem cadastro e de graça.</p>
       <label class="wl-label" for="wl-name">Como podemos te chamar?</label>
       <input type="text" id="wl-name" maxlength="40" placeholder="Seu nome (opcional)" autocomplete="given-name">
       <p class="wl-small">Dica: no celular, use “Adicionar à tela inicial” no menu do navegador para abrir o Talhão como um app.</p>
@@ -388,12 +388,12 @@
       <div class="wl-emoji">🧭</div>
       <h2>Onde fica cada coisa</h2>
       <ul class="wl-list">
-        <li><b>Início</b>: o Radar de prazos. Cadastre a data da sua prova de Cálculo e o app quebra o estudo em micro-passos de 15 min.</li>
+        <li><b>Início</b>: o Radar de prazos. Cadastre a data da sua prova e o app avisa quando ela estiver chegando.</li>
         <li><b>Agenda</b>: tarefas do dia e hábitos. O botão <b>⚡ Modo Dia Corrido</b> mostra só 3 prioridades e um timer de foco.</li>
-        <li><b>Ideias</b>: anote dúvidas da aula para levar ao professor ou rever no vídeo depois.</li>
+        <li><b>Ideias</b>: anote dúvidas e as questões que errou para revisar depois.</li>
         <li><b>Treino</b> e <b>Finanças</b>: pra cuidar do corpo e do bolso também.</li>
       </ul>
-      <button type="button" class="sec wl-wide" id="go-rush">⚡ Experimentar o dia de estudo de Cálculo</button>
+      <button type="button" class="sec wl-wide" id="go-rush">⚡ Experimentar o dia de estudo para concurso</button>
     </div>
 
     <div class="wl-step" hidden>

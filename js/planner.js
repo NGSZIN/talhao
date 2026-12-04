@@ -14,13 +14,14 @@
   var timerRunning = false;
   var timerIv = null;
 
-  /* Modelo pronto: dia de estudo de Cálculo (curso Cálculo de Ressaca) */
+  /* Modelo pronto: dia de estudo para concurso (segue o método do Resumão).
+     A chave interna continua "calc" para manter as tarefas já salvas. */
   var CALC_TPL = [
-    { prio: 2, min: 15, text: "🎬 Assistir 1 aula do Cálculo de Ressaca{S} e anotar a ideia principal em 1 frase" },
-    { prio: 2, min: 25, text: "✍️ Refazer no papel o exemplo da aula, sem olhar" },
-    { prio: 2, min: 25, text: "🧮 Resolver 3 exercícios{D} (do mais fácil pro médio)" },
-    { prio: 1, min: 15, text: "🔎 Conferir as respostas e anotar em Ideias onde errou" },
-    { prio: 0, min: 5, text: "🧠 Revisão relâmpago: escrever de memória as regras do dia" }
+    { prio: 2, min: 25, text: "📖 Ler a página do Resumão{S} e sublinhar prazos, órgãos e penas" },
+    { prio: 2, min: 20, text: "⚠️ Reler as pegadinhas{D} e explicar cada uma de cabeça" },
+    { prio: 2, min: 20, text: "✅ Resolver as questões Certo ou Errado{D}, sem olhar o gabarito" },
+    { prio: 1, min: 10, text: "🔎 Conferir o gabarito e anotar em Ideias cada erro e a página para rever" },
+    { prio: 0, min: 5, text: "🧠 Revisão relâmpago: escrever de memória as palavras-chave do dia" }
   ];
 
   function addCalcTemplate() {
