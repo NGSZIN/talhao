@@ -29,7 +29,7 @@
   } catch (e) {}
 
   /* Navegação entre abas */
-  var VIEWS = ["inicio", "planner", "pensamentos", "treino", "financas"];
+  var VIEWS = ["inicio", "planner", "pensamentos", "treino", "financas", "tutor"];
 
   function view() {
     var h = location.hash.replace("#", "");

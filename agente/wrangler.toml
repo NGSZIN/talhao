@@ -1,0 +1,18 @@
+name = "talhao-agente"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# O ID é preenchido automaticamente pelo workflow .github/workflows/agente.yml
+[[kv_namespaces]]
+binding = "AGENTE"
+id = "PREENCHIDO_NO_DEPLOY"
+
+[vars]
+ORIGENS = "https://ngszin.github.io"
+MODELO = "claude-opus-5-5"
+ESFORCO = "low"
+LIMITE_DIARIO = "30"
+
+# Segredos (definidos no deploy, nunca no repositório):
+# ANTHROPIC_API_KEY, KIWIFY_TOKEN, SEGREDO_SESSAO

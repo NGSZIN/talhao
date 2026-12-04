@@ -33,6 +33,7 @@
     <button id="t-pensamentos"><span class="lbl-long">Pensamentos</span><span class="lbl-short">Ideias</span></button>
     <button id="t-treino">Treino</button>
     <button id="t-financas">Finanças</button>
+    <button id="t-tutor">Tutor</button>
   </nav>
 
   <!-- ABA INÍCIO -->
@@ -370,6 +371,42 @@
       <div id="fn-list"></div>
     </div>
   </section>
+  <!-- ABA TUTOR (agente de dúvidas do Resumão) -->
+  <section id="v-tutor" hidden>
+    <div class="card" id="tu-login" hidden>
+      <h2>🌱 Tutor do Resumão</h2>
+      <p class="sub">Tire dúvidas de Defesa Agropecuária e concursos do agro (MAPA, INDEA). O tutor responde com base na apostila e diz de qual norma tirou a resposta.</p>
+      <form class="tu-login-form" id="tu-login-form">
+        <input type="email" id="tu-email" placeholder="E-mail usado na compra" autocomplete="email" required>
+        <button type="submit" class="pri" id="tu-entrar">Entrar</button>
+      </form>
+      <div class="tu-msg-erro" id="tu-login-erro" hidden></div>
+      <p class="sub hint-text">Exclusivo para quem comprou o Resumão. Ainda não tem? <a href="https://ngszin.github.io/resumao/" target="_blank" rel="noopener">Conheça a apostila</a>.</p>
+    </div>
+
+    <div class="card" id="tu-off" hidden>
+      <h2>🌱 Tutor do Resumão</h2>
+      <p class="sub">Em breve: um tutor para tirar dúvidas de concursos do agro, exclusivo para quem comprou o Resumão.</p>
+    </div>
+
+    <div class="card tu-chat" id="tu-chat" hidden>
+      <div class="card-head">
+        <h2>🌱 Tutor do Resumão</h2>
+        <div class="btn-group">
+          <button type="button" class="sec" id="tu-nova">Nova conversa</button>
+          <button type="button" class="mini" id="tu-sair" title="Sair">Sair</button>
+        </div>
+      </div>
+      <div class="tu-lista" id="tu-lista" aria-live="polite"></div>
+      <div class="tu-sugestoes" id="tu-sugestoes"></div>
+      <form class="tu-form" id="tu-form">
+        <textarea id="tu-texto" rows="2" maxlength="2000" placeholder="Pergunte algo sobre a matéria…" required></textarea>
+        <button type="submit" class="pri" id="tu-enviar" aria-label="Enviar">Enviar</button>
+      </form>
+      <div class="sub hint-text" id="tu-rodape">O tutor pode errar. Confira sempre na norma oficial e no edital.</div>
+    </div>
+  </section>
+
 </main>
 
 <!-- BOAS-VINDAS -->
@@ -427,6 +464,7 @@
 <script src="js/treino.js"></script>
 <script src="js/financas.js"></script>
 <script src="js/boasvindas.js"></script>
+<script src="js/tutor.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
