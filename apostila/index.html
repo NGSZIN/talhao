@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resumão de Defesa Agropecuária · Vegetal</title>
+<meta name="description" content="A legislação de defesa vegetal que cai para Engenheiro Agrônomo (MAPA, INDEA), resumida, com pegadinhas e 20 questões Certo ou Errado comentadas.">
+<meta property="og:title" content="Resumão de Defesa Agropecuária · Vegetal">
+<meta property="og:description" content="7 normas resumidas, pegadinhas de prova e 20 questões C/E com gabarito comentado.">
+<meta property="og:image" content="https://ngszin.github.io/talhao/apostila/img/capa.jpg">
+<meta name="theme-color" content="#1d4a33">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#f3f6f1; --card:#fff; --tx:#17261c; --mut:#56685b; --ac:#1f7a45; --acs:#e2f1e6;
+    --bd:#dce6dc; --dark:#17422E; --lime:#E0A526; --warn:#b45309; --warns:#fef3c7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--ac)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  section{padding:56px 0}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+  h1{font-size:clamp(32px,8vw,48px)}
+  h2{font-size:clamp(26px,6vw,34px)}
+  h3{font-size:20px}
+  p{margin:0 0 14px}
+  .mut{color:var(--mut)}
+  .tag{display:inline-block;background:var(--acs);color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .btn{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:18px 20px;border-radius:16px;box-shadow:0 8px 20px rgba(31,122,69,.28);transition:transform .1s}
+  .btn:active{transform:scale(.98)}
+  .btn small{display:block;font-weight:500;font-size:14px;opacity:.9;margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:640px){.g2{grid-template-columns:1fr 1fr}}
+
+  /* topo */
+  .hero{background:var(--dark);color:#eaf6ee;padding:40px 0 56px}
+  .hero .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:34px;color:#fff}
+  .hero .brand span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--dark);font-size:18px}
+  .hero h1{color:#fff}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  .hero p{color:#c7dfcf;font-size:19px}
+  .hero .tag{background:rgba(224,165,38,.15);color:var(--lime)}
+  .hero ul{list-style:none;padding:0;margin:22px 0 28px}
+  .hero li{padding-left:30px;position:relative;margin:8px 0}
+  .hero li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--dark);font-weight:900;font-size:13px;display:grid;place-items:center}
+  .hero .btn{background:var(--lime);color:var(--dark);box-shadow:none}
+
+  /* dor */
+  .dor li{margin:10px 0}
+  .dor ul{padding-left:22px}
+
+  /* como funciona */
+  .passo{display:flex;gap:14px;align-items:flex-start}
+  .passo b.n{flex:0 0 40px;height:40px;border-radius:12px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:18px}
+
+  /* módulos */
+  details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--ac);font-size:22px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details ul{margin:12px 0 0;padding-left:20px;color:var(--mut)}
+
+  /* bônus */
+  .bonus{background:#e8f3ea}
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:24px -20px 8px;padding-left:20px;padding-right:20px}
+  .shots figure{flex:0 0 78%;max-width:300px;margin:0;scroll-snap-align:center}
+  .shots img{border-radius:18px;border:1px solid var(--bd);box-shadow:0 10px 24px rgba(23,66,46,.12)}
+  .shots figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+  .valor{display:inline-block;background:var(--card);border:1px dashed var(--ac);border-radius:12px;padding:8px 14px;font-weight:700;color:var(--ac)}
+
+  /* para quem */
+  .sim li,.nao li{margin:8px 0}
+  .sim h3{color:var(--ac)} .nao h3{color:#a33}
+
+  /* depoimentos */
+  blockquote{margin:0;font-size:17px}
+  blockquote footer{margin-top:10px;color:var(--mut);font-size:14px}
+
+  /* oferta */
+  .oferta{background:var(--dark);color:#eaf6ee;text-align:center}
+  .oferta h2{color:#fff}
+  .oferta .card{background:#fff;color:var(--tx);text-align:left;margin:24px 0}
+  .oferta .card ul{list-style:none;padding:0}
+  .oferta .card li{margin:8px 0}
+  .de{text-decoration:line-through;color:var(--mut)}
+  .preco{font-size:44px;font-weight:900;color:var(--ac);letter-spacing:-.03em;line-height:1.1;margin:6px 0}
+  .garantia{display:flex;gap:14px;align-items:center;text-align:left;color:#c7dfcf;margin-top:22px}
+  .garantia b.selo{flex:0 0 64px;height:64px;border-radius:50%;border:3px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-size:20px;text-align:center;line-height:1}
+  .garantia b.selo small{display:block;font-size:10px}
+
+  footer.rod{padding:30px 0 100px;text-align:center;color:var(--mut);font-size:14px}
+
+  /* barra fixa no celular */
+  .fixa{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(243,246,241,.96);backdrop-filter:blur(8px);border-top:1px solid var(--bd);transform:translateY(110%);transition:transform .25s;z-index:10}
+  .fixa.on{transform:none}
+  .fixa .btn{padding:14px;font-size:17px}
+  @media(min-width:900px){.fixa{display:none}}
+
+  /* marcador de conteúdo a preencher (remover quando tudo estiver preenchido) */
+  .preencher{background:var(--warns);color:var(--warn);border-radius:6px;padding:0 4px;font-weight:700}
+  .capa{width:72%;max-width:300px;margin:28px auto 4px;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.35);transform:rotate(-2deg)}
+  .shots figure{flex-basis:85%;max-width:360px}
+  .crono{list-style:none;padding:0;margin:0}
+  .crono li{padding:9px 0;border-bottom:1px solid var(--bd)}
+  .crono li:last-child{border:0}
+  .crono b{display:inline-block;min-width:96px;color:var(--ac)}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Concursos MAPA · INDEA · Defesa agropecuária</div>
+    <h1>A legislação de defesa vegetal que cai na prova, <em>resumida em 11 páginas.</em></h1>
+    <p>O Resumão de Defesa Agropecuária reúne as normas que as bancas cobram de Engenheiro Agrônomo, em linguagem direta, com as pegadinhas marcadas e 20 questões Certo ou Errado com gabarito comentado.</p>
+    <img class="capa" src="img/capa.jpg" alt="Capa do Resumão de Defesa Agropecuária" width="600" height="848">
+    <ul>
+      <li>7 normas resumidas, cada uma em uma página</li>
+      <li>Caixas de pegadinhas que as bancas adoram</li>
+      <li>20 questões C/E inéditas com gabarito comentado</li>
+      <li>Bônus: cronograma de 14 dias no planner Talhão</li>
+    </ul>
+    <a class="btn" href="#oferta">Quero o Resumão<small>PDF para baixar na hora</small></a>
+  </div>
+</header>
+
+<!-- ============ DOR ============ -->
+<section class="dor">
+  <div class="wrap">
+    <h2>Legislação é onde o agrônomo perde ponto.</h2>
+    <p>Você domina fitopatologia e entomologia, mas na hora da prova a questão pergunta qual é a instância do SUASA, quantos dias o importador tem para reembarcar a carga ou qual órgão registra agrotóxico. E aí:</p>
+    <ul>
+      <li>O texto da lei é longo, cheio de artigos revogados, e você não sabe o que realmente cai.</li>
+      <li>Muito material ainda cita a Lei 7.802/1989 de agrotóxicos, que já foi revogada.</li>
+      <li>As bancas trocam um detalhe (30 dias em vez de 15, estado em vez de município) e o item que parecia certo está errado.</li>
+    </ul>
+    <p><b>O Resumão resolve isso:</b> separa o que cai, aponta as pegadinhas e treina você no estilo Certo ou Errado.</p>
+  </div>
+</section>
+
+<!-- ============ CONTEÚDO ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="tag">O que tem dentro</div>
+    <h2>Uma página por norma, direto ao ponto.</h2>
+    <details open><summary>Lei 8.171/1991 e Decreto 5.741/2006 · Defesa agropecuária e SUASA</summary><ul><li>As 5 atividades permanentes da defesa agropecuária</li><li>As três instâncias do SUASA e quem exerce cada uma</li><li>Por que o município é a unidade básica</li></ul></details>
+    <details><summary>Decreto 24.114/1934 · Defesa Sanitária Vegetal</summary><ul><li>O que é proibido importar e comerciar</li><li>Regras de importação, reembarque e quarentena</li><li>Zona interditada, zona suspeita, destruição e indenização</li></ul></details>
+    <details><summary>Lei 14.785/2023 · Agrotóxicos</summary><ul><li>Quem faz o quê: agricultura, saúde e meio ambiente</li><li>Risco inaceitável e prazos de registro</li><li>Receituário agronômico, embalagens vazias, responsabilidades e penas</li></ul></details>
+    <details><summary>Lei 10.711/2003 · Sementes e mudas</summary><ul><li>RENASEM x RNC, sem confundir</li><li>Cultivar local, tradicional ou crioula</li><li>Categorias de sementes e mudas</li></ul></details>
+    <details><summary>Leis 9.972/2000 e 6.894/1980 · Classificação vegetal e fertilizantes</summary><ul><li>Os três casos de classificação obrigatória</li><li>Inspeção e fiscalização de fertilizantes e afins</li></ul></details>
+    <details><summary>Lei 14.515/2022 · Autocontrole na defesa agropecuária</summary><ul><li>Programas de autocontrole e quem é obrigado</li><li>Regularização por notificação</li></ul></details>
+    <details><summary>20 questões Certo ou Errado + gabarito comentado</summary><ul><li>Questões inéditas no estilo Cebraspe</li><li>Cada resposta indica a página para revisar</li></ul></details>
+
+    <div class="shots" aria-label="Páginas do Resumão">
+      <figure><img src="img/mapa.jpg" alt="Página O mapa das normas" loading="lazy" width="600" height="525"><figcaption>O mapa das normas</figcaption></figure>
+      <figure><img src="img/suasa.jpg" alt="Página sobre defesa agropecuária e SUASA" loading="lazy" width="600" height="525"><figcaption>SUASA e as três instâncias</figcaption></figure>
+      <figure><img src="img/agrotoxicos.jpg" alt="Página sobre a Lei de Agrotóxicos" loading="lazy" width="600" height="525"><figcaption>Lei 14.785/2023</figcaption></figure>
+      <figure><img src="img/questoes.jpg" alt="Página de questões Certo ou Errado" loading="lazy" width="600" height="525"><figcaption>20 questões C/E</figcaption></figure>
+    </div>
+    <p class="mut" style="font-size:14px">Arraste para o lado para ver mais páginas.</p>
+  </div>
+</section>
+
+<!-- ============ TESTE ============ -->
+<section class="bonus">
+  <div class="wrap">
+    <div class="tag">Teste rápido</div>
+    <h2>Certo ou errado?</h2>
+    <div class="card">
+      <p><b>"Produtos vegetais importados que se enquadrem nas proibições do regulamento devem ser reembarcados em até 30 dias, sob pena de destruição."</b></p>
+      <details style="margin:0;border:0;padding:0;background:none"><summary>Ver resposta</summary><p class="mut" style="margin-top:12px"><b style="color:#a33">Errado.</b> O Decreto 24.114/1934 dá 15 dias para o reembarque, não 30. É exatamente o tipo de detalhe que a banca troca e que o Resumão marca nas caixas de pegadinhas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÔNUS TALHÃO ============ -->
+<section>
+  <div class="wrap">
+    <div class="tag">Bônus</div>
+    <h2>Seu cronograma de 14 dias no Talhão.</h2>
+    <p>Junto com o Resumão você recebe acesso ao <b>Talhão</b>, um planner que roda no navegador do celular, sem cadastro e sem instalar nada. Cadastre a data da prova e siga o roteiro:</p>
+    <div class="card">
+      <ul class="crono">
+        <li><b>Dias 1–2</b> Lei 8.171/1991 e SUASA</li>
+        <li><b>Dias 3–4</b> Decreto 24.114/1934</li>
+        <li><b>Dias 5–6</b> Lei 14.785/2023 (agrotóxicos)</li>
+        <li><b>Dia 7</b> Questões 1 a 14, anotando os erros</li>
+        <li><b>Dias 8–9</b> Lei 10.711/2003 (sementes e mudas)</li>
+        <li><b>Dias 10–11</b> Classificação, fertilizantes e autocontrole</li>
+        <li><b>Dia 12</b> Questões 15 a 20 e revisão dos erros</li>
+        <li><b>Dia 13</b> Texto oficial das normas</li>
+        <li><b>Dia 14</b> Só as pegadinhas. Durma cedo.</li>
+      </ul>
+    </div>
+    <p class="mut" style="margin-top:14px">O Talhão avisa quando a prova estiver chegando e tem timer de foco para você estudar um bloco de cada vez.</p>
+    <p><a href="https://ngszin.github.io/talhao/" target="_blank" rel="noopener">Conhecer o Talhão →</a></p>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM É ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Para quem é o Resumão?</h2>
+    <div class="grid g2">
+      <div class="card sim"><h3>É para você se…</h3><ul>
+        <li>Vai prestar concurso para Engenheiro Agrônomo ou fiscal agropecuário (MAPA, INDEA e outras agências estaduais).</li>
+        <li>Quer revisar a legislação de defesa vegetal em pouco tempo.</li>
+        <li>Vai fazer prova no estilo Certo ou Errado.</li>
+      </ul></div>
+      <div class="card nao"><h3>Não é para você se…</h3><ul>
+        <li>Procura conteúdo de defesa animal (este volume é de defesa vegetal).</li>
+        <li>Quer substituir a leitura do edital. O Resumão aponta o caminho, o edital diz o que cai no seu concurso.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS (apague esta seção se ainda não tiver depoimentos) ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Quem já estudou com o Resumão</h2>
+    <div class="grid g2">
+      <div class="card"><blockquote><span class="preencher">[PREENCHER: depoimento]</span><footer>Nome · concurso</footer></blockquote></div>
+      <div class="card"><blockquote><span class="preencher">[PREENCHER: depoimento]</span><footer>Nome · concurso</footer></blockquote></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <h2>Chegue na prova sabendo onde a banca vai tentar te pegar.</h2>
+    <div class="card">
+      <ul>
+        <li>✓ Resumão de Defesa Agropecuária: Vegetal (PDF, 11 páginas)</li>
+        <li>✓ 7 normas resumidas com pegadinhas marcadas</li>
+        <li>✓ 20 questões C/E com gabarito comentado</li>
+        <li>✓ <b>Bônus:</b> cronograma de 14 dias no planner Talhão</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid var(--bd);margin:18px 0">
+      <p class="de" style="margin:0">De <span class="preencher">R$ [PREENCHER]</span></p>
+      <p style="margin:0">por apenas</p>
+      <div class="preco"><span class="preencher">R$ [PREENCHER]</span></div>
+      <p class="mut">Pagamento único. Você baixa o PDF na hora.</p>
+      <a class="btn js-checkout" href="#">Quero meu Resumão<small>Pagamento seguro pela Kiwify</small></a>
+    </div>
+    <div class="garantia">
+      <b class="selo">7<small>DIAS</small></b>
+      <p style="margin:0"><b style="color:#fff">Garantia de 7 dias.</b> Se o Resumão não for útil para você, peça o reembolso pela Kiwify e recebe 100% do valor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como recebo o material?</summary><p class="mut" style="margin-top:12px">Logo após a confirmação do pagamento, a Kiwify envia o acesso por e-mail e você baixa o PDF.</p></details>
+    <details><summary>Serve para qual concurso?</summary><p class="mut" style="margin-top:12px">Para concursos de defesa agropecuária que cobram legislação de defesa vegetal de Engenheiro Agrônomo, como MAPA e INDEA. Confira no seu edital quais normas são cobradas.</p></details>
+    <details><summary>A legislação está atualizada?</summary><p class="mut" style="margin-top:12px">Sim, conferida em dezembro de 2026, já com a Lei 14.785/2023 de agrotóxicos. Leis mudam, então o Resumão indica o que conferir antes da prova.</p></details>
+    <details><summary>Dá para estudar pelo celular?</summary><p class="mut" style="margin-top:12px">Sim. O PDF abre em qualquer celular e o Talhão funciona no navegador.</p></details>
+    <details><summary>Como pego o bônus Talhão?</summary><p class="mut" style="margin-top:12px">O link está dentro do Resumão. Ele abre no navegador, sem cadastro, e seus dados ficam salvos no seu próprio aparelho.</p></details>
+    <details><summary>E se eu não gostar?</summary><p class="mut" style="margin-top:12px">Você tem 7 dias de garantia. É só pedir o reembolso pela Kiwify.</p></details>
+    <a class="btn js-checkout" href="#" style="margin-top:24px">Quero meu Resumão</a>
+  </div>
+</section>
+
+<footer class="rod">
+  <div class="wrap">Resumão de Defesa Agropecuária · <span id="ano"></span><br>Material de estudo independente. Não substitui o texto oficial das normas nem o edital.</div>
+</footer>
+
+<div class="fixa" id="fixa"><a class="btn js-checkout" href="#">Quero meu Resumão</a></div>
+
+<script>
+  // ▼ Cole aqui o link do checkout da Kiwify
+  var CHECKOUT = "";
+
+  document.querySelectorAll(".js-checkout").forEach(function (a) {
+    a.href = CHECKOUT || "#oferta";
+    if (CHECKOUT) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // Barra de compra fixa no celular, aparece depois do topo e some na oferta
+  var fixa = document.getElementById("fixa");
+  var hero = document.querySelector(".hero");
+  var oferta = document.getElementById("oferta");
+  function atualiza() {
+    var passouTopo = hero.getBoundingClientRect().bottom < 0;
+    var r = oferta.getBoundingClientRect();
+    var naOferta = r.top < innerHeight && r.bottom > 0;
+    fixa.classList.toggle("on", passouTopo && !naOferta);
+  }
+  addEventListener("scroll", atualiza, { passive: true });
+  atualiza();
+</script>
+</body>
+</html>
