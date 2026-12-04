@@ -12,23 +12,24 @@
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --forest:#1f4d31; --forest-d:#15361f; --leaf:#2f6b47; --mint:#e6f0e8;
-    --gold:#e3b23c; --gold-d:#c9971f; --gold-s:#fbf3dc;
+    --forest:#1b2b20; --forest-d:#121d16; --leaf:#3b7448; --leaf-2:#4f8a5c; --mint:#e7efe8;
+    --gold:#d4ad62; --gold-d:#a8803a; --gold-s:#f8f0dd; --gold-grad:linear-gradient(180deg,#ecd297 0%,#d4ad62 45%,#b8903f 100%);
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
     --paper:#f7f5ef; --card:#fff; --ink:#14251a; --mut:#5b6b60; --line:#e3e6dd;
     --red:#b9382f; --green:#1d7a43;
     --r:20px; --shadow:0 1px 2px rgba(20,37,26,.06),0 8px 24px rgba(20,37,26,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   .narrow{max-width:640px;margin:0 auto}
   h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08}
-  h2{font-size:clamp(26px,6vw,38px);font-weight:900;margin-bottom:18px}
+  h2{font-family:var(--serif);font-size:clamp(28px,6.6vw,42px);font-weight:800;letter-spacing:-.01em;margin-bottom:18px}
   p{margin:0}
   section{padding:44px 0}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
@@ -36,10 +37,10 @@
 
   /* Botões */
   .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 22px;border-radius:16px;
-       background:var(--gold);color:var(--forest-d);font-weight:900;font-size:18px;letter-spacing:-.01em;text-decoration:none;text-align:center;
-       box-shadow:0 2px 0 var(--gold-d),0 10px 24px rgba(227,178,60,.35);transition:transform .12s,box-shadow .12s}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--gold-d),0 14px 30px rgba(227,178,60,.45)}
-  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--gold-d),0 6px 14px rgba(227,178,60,.3)}
+       background:var(--gold-grad);color:var(--forest-d);font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none;text-align:center;
+       box-shadow:0 2px 0 var(--gold-d),0 10px 24px rgba(212,173,98,.35);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--gold-d),0 14px 30px rgba(212,173,98,.45)}
+  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--gold-d),0 6px 14px rgba(212,173,98,.3)}
   .btn small{font-weight:600;font-size:13px;opacity:.75;margin-top:2px;letter-spacing:0}
   .btn.ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}
   .cta-row{margin-top:24px}
@@ -47,40 +48,54 @@
   /* ============ TOPO ============ */
   .hero{position:relative;overflow:hidden;color:#eaf3ec;padding:28px 0 0;
         background:
-          radial-gradient(120% 80% at 85% 10%,rgba(227,178,60,.16),transparent 60%),
+          radial-gradient(120% 80% at 85% 10%,rgba(212,173,98,.16),transparent 60%),
           repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,.025) 34px 68px),
           var(--forest)}
-  .hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:70px;background:var(--paper);border-radius:50% 50% 0 0/100% 100% 0 0}
-  .hero .grid{display:grid;gap:8px;position:relative;z-index:1}
+  .hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:70px;background:var(--leaf);border-radius:50% 50% 0 0/100% 100% 0 0}
+  .hero .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:relative;z-index:1}
+  .hero .grid>*{min-width:0}
+  .hero .capa-wrap{order:-1;padding:4px 0 18px}
+  .hero .livro{width:44%}
+  .hero .badge{width:66px;height:66px;font-size:10px;top:0;right:17%}
+  .hero .badge b{font-size:18px}
+  h1,h2,.preco-linha b,.valor .por{font-variant-numeric:lining-nums}
   .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#fff;margin-bottom:26px}
-  .marca i{width:30px;height:30px;border-radius:9px;background:var(--gold);display:grid;place-items:center;font-style:normal;color:var(--forest-d);font-weight:900}
-  .chip{display:inline-block;background:var(--gold);color:var(--forest-d);font-weight:800;font-size:12px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;margin-bottom:16px}
-  .hero h1{font-size:clamp(36px,10vw,62px);font-weight:900;color:#fff}
-  .hero h1 em{font-style:normal;color:var(--gold);display:block}
+  .marca i{width:30px;height:30px;border-radius:9px;background:var(--gold-grad);font-family:var(--serif);display:grid;place-items:center;font-style:normal;color:var(--forest-d);font-weight:900}
+  .chip{display:inline-block;background:var(--gold-grad);color:var(--forest-d);font-weight:800;font-size:12px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-family:var(--serif);font-size:clamp(38px,10.5vw,66px);font-weight:800;letter-spacing:-.01em;line-height:1.02;color:#f3ecdc}
+  .hero h1 em{font-style:normal;display:block;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .sub{font-size:18px;color:#c9dccf;margin:14px 0 0;max-width:34ch}
   .capa-wrap{position:relative;display:grid;place-items:center;padding:26px 0 8px}
-  .capa-wrap:before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(227,178,60,.35),transparent 65%);filter:blur(10px)}
-  .capa{position:relative;width:58%;max-width:280px;border-radius:6px 12px 12px 6px;
-        box-shadow:-10px 0 0 -4px #12301d, 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
-        transform:perspective(900px) rotateY(-14deg) rotateX(3deg);transition:transform .4s}
-  .capa:hover{transform:perspective(900px) rotateY(-4deg)}
-  .badge{position:absolute;right:8%;top:30px;width:86px;height:86px;border-radius:50%;background:var(--gold);color:var(--forest-d);display:grid;place-items:center;text-align:center;
+  .capa-wrap:before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(212,173,98,.35),transparent 65%);filter:blur(10px)}
+  .livro{position:relative;width:60%;max-width:290px;transform:perspective(1300px) rotateY(-20deg) rotateX(2deg);transition:transform .5s;transform-origin:left center}
+  .livro:hover{transform:perspective(1300px) rotateY(-8deg)}
+  .capa{position:relative;width:100%;border-radius:3px 8px 8px 3px;
+        box-shadow:3px 3px 0 -1px #f1ebdc,6px 6px 0 -2px #d8cfba,9px 9px 0 -3px #c4baa2,0 34px 60px rgba(0,0,0,.55)}
+  .livro:before{content:"";position:absolute;z-index:2;left:0;top:0;bottom:0;width:7%;border-radius:3px 0 0 3px;
+        background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.16) 45%,rgba(0,0,0,.25) 70%,transparent)}
+  .livro:after{content:"";position:absolute;z-index:2;inset:0;border-radius:3px 8px 8px 3px;pointer-events:none;
+        background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 35%,transparent 70%,rgba(0,0,0,.18))}
+  .badge{position:absolute;z-index:3;right:6%;top:30px;width:86px;height:86px;border-radius:50%;background:var(--gold-grad);color:var(--forest-d);display:grid;place-items:center;text-align:center;
          font-weight:900;font-size:13px;line-height:1.05;transform:rotate(10deg);box-shadow:0 8px 20px rgba(0,0,0,.3)}
   .badge b{display:block;font-size:24px}
   .comprar{position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:16px;margin:8px 0 0;backdrop-filter:blur(6px)}
   .preco-linha{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:12px;color:#fff}
   .preco-linha s{color:#9cb8a6;font-size:16px}
-  .preco-linha b{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--gold)}
+  .preco-linha b{font-family:var(--serif);font-size:38px;font-weight:800;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px;font-size:13px;font-weight:600;color:#c9dccf}
-  .hero-fim{height:84px}
+  .hero-fim{height:60px}
 
-  /* ============ MOTIVOS ============ */
-  .motivos{display:grid;gap:12px;margin-top:-30px;position:relative;z-index:2}
-  .motivo{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
-  .motivo .ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--mint)}
-  .motivo:nth-child(2) .ic{background:var(--gold-s)}
-  .motivo h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
-  .motivo p{color:var(--mut);font-size:15px;margin-top:2px}
+  /* ============ RECURSOS (cards brancos sobre verde) ============ */
+  .recursos{background:var(--leaf);color:#fff;padding:56px 0 60px}
+  .recursos h2{color:#fff;text-align:center;margin-bottom:28px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rc{background:#fff;border-radius:18px;padding:22px 14px 20px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  .rc .ic{width:48px;height:48px;border-radius:50%;background:var(--leaf-2);display:grid;place-items:center;margin:0 auto 12px}
+  .rc .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rc h3{font-size:16px;font-weight:800;color:#23332a;letter-spacing:-.01em;margin-bottom:6px}
+  .rc p{font-size:13.5px;line-height:1.45;color:#8a958e}
+  .recursos .cta-row .btn{max-width:420px;margin:0 auto}
+  @media(max-width:360px){.cards{grid-template-columns:1fr}}
 
   /* ============ TESTE ============ */
   .teste{background:var(--mint)}
@@ -113,11 +128,11 @@
 
   /* ============ OFERTA ============ */
   .oferta{background:var(--forest);color:#eaf3ec;position:relative;overflow:hidden}
-  .oferta:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 0,rgba(227,178,60,.18),transparent 70%)}
+  .oferta:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 0,rgba(212,173,98,.18),transparent 70%)}
   .oferta .wrap{position:relative}
   .oferta h2{color:#fff;text-align:center}
   .ticket{background:var(--card);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
-  .ticket-topo{background:var(--gold);color:var(--forest-d);text-align:center;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px}
+  .ticket-topo{background:var(--gold-grad);color:var(--forest-d);text-align:center;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px}
   .ticket-corpo{padding:22px}
   .lista{list-style:none;padding:0;margin:0}
   .lista li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-weight:700}
@@ -127,15 +142,15 @@
   .lista li small{display:block;font-weight:500;color:var(--mut);font-size:14px}
   .valor{text-align:center;margin:22px 0 16px}
   .valor .de{color:var(--mut);font-size:15px}
-  .valor .por{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--forest);margin:6px 0 4px}
+  .valor .por{font-family:var(--serif);font-size:54px;font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--forest);margin:6px 0 4px}
   .valor .obs{color:var(--mut);font-size:14px}
   .pulsa{animation:pulsa 2.4s ease-in-out infinite}
-  @keyframes pulsa{0%,100%{box-shadow:0 2px 0 var(--gold-d),0 10px 24px rgba(227,178,60,.35)}50%{box-shadow:0 2px 0 var(--gold-d),0 10px 34px rgba(227,178,60,.7)}}
+  @keyframes pulsa{0%,100%{box-shadow:0 2px 0 var(--gold-d),0 10px 24px rgba(212,173,98,.35)}50%{box-shadow:0 2px 0 var(--gold-d),0 10px 34px rgba(212,173,98,.7)}}
   .pagto{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:12px;font-weight:600;color:var(--mut)}
   .garantia{display:flex;gap:16px;align-items:center;margin-top:24px}
   .selo{flex:0 0 78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1;
-        background:conic-gradient(from 0deg,var(--gold),#f3d27a,var(--gold),#b8861a,var(--gold));color:var(--forest-d);font-weight:900;font-size:26px;
-        box-shadow:0 0 0 4px rgba(227,178,60,.25)}
+        background:conic-gradient(from 0deg,#d4ad62,#f0d89d,#d4ad62,#a8803a,#d4ad62);color:var(--forest-d);font-weight:900;font-size:26px;
+        box-shadow:0 0 0 4px rgba(212,173,98,.25)}
   .selo small{display:block;font-size:10px;letter-spacing:.1em}
   .garantia p{color:#c9dccf;font-size:15px}
   .garantia b{color:#fff}
@@ -170,15 +185,21 @@
   @media (min-width:880px){
     section{padding:72px 0}
     .hero{padding-top:36px}
-    .hero .grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+    .hero .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:40px}
     .hero .sub{font-size:20px}
     .comprar{max-width:440px;margin-top:28px}
     .preco-linha{justify-content:flex-start}
     .selos{justify-content:flex-start}
-    .capa{width:78%}
-    .hero-fim{height:110px}
-    .motivos{grid-template-columns:repeat(3,1fr);margin-top:-56px}
-    .motivo{flex-direction:column}
+    .hero .capa-wrap{order:0;padding:26px 0 8px}
+    .hero .livro{width:72%}
+    .hero .badge{width:86px;height:86px;font-size:13px;top:30px;right:6%}
+    .hero .badge b{font-size:24px}
+    .hero-fim{height:70px}
+    .cards{grid-template-columns:repeat(3,1fr);gap:24px}
+    .rc{padding:34px 26px 30px}
+    .rc h3{font-size:19px}
+    .rc p{font-size:14.5px}
+    .recursos{padding:84px 0}
     .teste .wrap,.faq .wrap{max-width:720px}
     .shots{margin:26px 0 0;padding:6px 0 18px}
     .shots figure{flex-basis:31%}
@@ -201,13 +222,13 @@
         <h1>Legislação de defesa vegetal <em>em 11 páginas.</em></h1>
         <p class="sub">As 7 normas que caem, as pegadinhas da banca e 20 questões C/E comentadas.</p>
         <div class="comprar">
-          <div class="preco-linha"><s class="js-preco-de preencher">R$ [PREENCHER]</s><b class="js-preco preencher">R$ [PREENCHER]</b></div>
+          <div class="preco-linha"><s class="js-preco-de preencher">R$ 00,00</s><b class="js-preco preencher">R$ 00,00</b></div>
           <a class="btn js-checkout" id="hero-btn" href="#oferta">Quero o Resumão<small>PDF na hora</small></a>
           <div class="selos"><span>⚡ Acesso imediato</span><span>🛡 Garantia 7 dias</span><span>🔒 Kiwify</span></div>
         </div>
       </div>
       <div class="capa-wrap">
-        <img class="capa" src="img/capa.jpg" alt="Capa do Resumão de Defesa Agropecuária" width="600" height="848">
+        <div class="livro"><img class="capa" src="img/capa.jpg" alt="Capa do Resumão de Defesa Agropecuária" width="600" height="848"></div>
         <div class="badge"><div><b>20</b>questões C/E</div></div>
       </div>
     </div>
@@ -215,13 +236,17 @@
   <div class="hero-fim"></div>
 </header>
 
-<!-- ============ MOTIVOS ============ -->
-<section style="padding-top:0">
+<!-- ============ RECURSOS ============ -->
+<section class="recursos">
   <div class="wrap">
-    <div class="motivos">
-      <div class="motivo"><div class="ic">⏱</div><div><h3>Revise em dias</h3><p>Não em semanas lendo o texto da lei.</p></div></div>
-      <div class="motivo"><div class="ic">⚠</div><div><h3>Pegadinhas marcadas</h3><p>15 ou 30 dias? Central ou intermediária? Está tudo apontado.</p></div></div>
-      <div class="motivo"><div class="ic">✅</div><div><h3>Atualizado</h3><p>Já com a nova Lei de Agrotóxicos (14.785/2023).</p></div></div>
+    <h2>O que tem no Resumão</h2>
+    <div class="cards">
+      <div class="rc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>7 normas, 11 páginas</h3><p>Uma página por norma, só o que cai</p></div>
+      <div class="rc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/></svg></div><h3>Pegadinhas marcadas</h3><p>Os detalhes que a banca troca</p></div>
+      <div class="rc"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg></div><h3>20 questões C/E</h3><p>Inéditas, no estilo da prova</p></div>
+      <div class="rc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div><h3>Gabarito comentado</h3><p>Com a página para revisar o erro</p></div>
+      <div class="rc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></div><h3>Legislação atualizada</h3><p>Já com a Lei 14.785/2023</p></div>
+      <div class="rc"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg></div><h3>Bônus Talhão</h3><p>Cronograma de 14 dias até a prova</p></div>
     </div>
     <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero revisar mais rápido</a></div>
   </div>
@@ -286,8 +311,8 @@
           <li class="bonus"><div>Bônus: cronograma de 14 dias no Talhão<small>Planner gratuito com roteiro até a prova</small></div></li>
         </ul>
         <div class="valor">
-          <div class="de">De <s class="js-preco-de preencher">R$ [PREENCHER]</s> por</div>
-          <div class="por js-preco preencher">R$ [PREENCHER]</div>
+          <div class="de">De <s class="js-preco-de preencher">R$ 00,00</s> por</div>
+          <div class="por js-preco preencher">R$ 00,00</div>
           <div class="obs">Pagamento único · sem mensalidade</div>
         </div>
         <a class="btn js-checkout pulsa" href="#">Quero meu Resumão agora<small>Acesso imediato pelo e-mail</small></a>
