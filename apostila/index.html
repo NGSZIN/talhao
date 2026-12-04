@@ -4,208 +4,250 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resumão de Defesa Agropecuária · Vegetal</title>
-<meta name="description" content="A legislação de defesa vegetal que cai para Engenheiro Agrônomo (MAPA, INDEA), resumida, com pegadinhas e 20 questões Certo ou Errado comentadas.">
+<meta name="description" content="A legislação de defesa vegetal que cai para Engenheiro Agrônomo (MAPA, INDEA) em 11 páginas, com pegadinhas e 20 questões Certo ou Errado comentadas.">
 <meta property="og:title" content="Resumão de Defesa Agropecuária · Vegetal">
-<meta property="og:description" content="7 normas resumidas, pegadinhas de prova e 20 questões C/E com gabarito comentado.">
+<meta property="og:description" content="7 normas em 11 páginas, pegadinhas de prova e 20 questões C/E com gabarito comentado.">
 <meta property="og:image" content="https://ngszin.github.io/talhao/apostila/img/capa.jpg">
-<meta name="theme-color" content="#1d4a33">
+<meta name="theme-color" content="#1f4d31">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f3f6f1; --card:#fff; --tx:#17261c; --mut:#56685b; --ac:#1f7a45; --acs:#e2f1e6;
-    --bd:#dce6dc; --dark:#17422E; --lime:#E0A526; --warn:#b45309; --warns:#fef3c7;
+    --forest:#1f4d31; --forest-d:#15361f; --leaf:#2f6b47; --mint:#e6f0e8;
+    --gold:#e3b23c; --gold-d:#c9971f; --gold-s:#fbf3dc;
+    --paper:#f7f5ef; --card:#fff; --ink:#14251a; --mut:#5b6b60; --line:#e3e6dd;
+    --red:#b9382f; --green:#1d7a43;
+    --r:20px; --shadow:0 1px 2px rgba(20,37,26,.06),0 8px 24px rgba(20,37,26,.08);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
-  a{color:var(--ac)}
-  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
-  section{padding:56px 0}
-  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
-  h1{font-size:clamp(32px,8vw,48px)}
-  h2{font-size:clamp(26px,6vw,34px)}
-  h3{font-size:20px}
-  p{margin:0 0 14px}
-  .mut{color:var(--mut)}
-  .tag{display:inline-block;background:var(--acs);color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
-  .btn{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:18px 20px;border-radius:16px;box-shadow:0 8px 20px rgba(31,122,69,.28);transition:transform .1s}
-  .btn:active{transform:scale(.98)}
-  .btn small{display:block;font-weight:500;font-size:14px;opacity:.9;margin-top:2px}
-  .card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px}
-  .grid{display:grid;gap:14px}
-  @media(min-width:640px){.g2{grid-template-columns:1fr 1fr}}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:640px;margin:0 auto}
+  h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08}
+  h2{font-size:clamp(26px,6vw,38px);font-weight:900;margin-bottom:18px}
+  p{margin:0}
+  section{padding:44px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
+  .eyebrow:before{content:"";width:18px;height:3px;border-radius:3px;background:var(--gold)}
 
-  /* topo */
-  .hero{background:var(--dark);color:#eaf6ee;padding:40px 0 56px}
-  .hero .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:34px;color:#fff}
-  .hero .brand span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--dark);font-size:18px}
-  .hero h1{color:#fff}
-  .hero h1 em{font-style:normal;color:var(--lime)}
-  .hero p{color:#c7dfcf;font-size:19px}
-  .hero .tag{background:rgba(224,165,38,.15);color:var(--lime)}
-  .hero ul{list-style:none;padding:0;margin:22px 0 28px}
-  .hero li{padding-left:30px;position:relative;margin:8px 0}
-  .hero li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--dark);font-weight:900;font-size:13px;display:grid;place-items:center}
-  .hero .btn{background:var(--lime);color:var(--dark);box-shadow:none}
+  /* Botões */
+  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 22px;border-radius:16px;
+       background:var(--gold);color:var(--forest-d);font-weight:900;font-size:18px;letter-spacing:-.01em;text-decoration:none;text-align:center;
+       box-shadow:0 2px 0 var(--gold-d),0 10px 24px rgba(227,178,60,.35);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--gold-d),0 14px 30px rgba(227,178,60,.45)}
+  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--gold-d),0 6px 14px rgba(227,178,60,.3)}
+  .btn small{font-weight:600;font-size:13px;opacity:.75;margin-top:2px;letter-spacing:0}
+  .btn.ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}
+  .cta-row{margin-top:24px}
 
-  /* dor */
-  .dor li{margin:10px 0}
-  .dor ul{padding-left:22px}
+  /* ============ TOPO ============ */
+  .hero{position:relative;overflow:hidden;color:#eaf3ec;padding:28px 0 0;
+        background:
+          radial-gradient(120% 80% at 85% 10%,rgba(227,178,60,.16),transparent 60%),
+          repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,.025) 34px 68px),
+          var(--forest)}
+  .hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:70px;background:var(--paper);border-radius:50% 50% 0 0/100% 100% 0 0}
+  .hero .grid{display:grid;gap:8px;position:relative;z-index:1}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#fff;margin-bottom:26px}
+  .marca i{width:30px;height:30px;border-radius:9px;background:var(--gold);display:grid;place-items:center;font-style:normal;color:var(--forest-d);font-weight:900}
+  .chip{display:inline-block;background:var(--gold);color:var(--forest-d);font-weight:800;font-size:12px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-size:clamp(36px,10vw,62px);font-weight:900;color:#fff}
+  .hero h1 em{font-style:normal;color:var(--gold);display:block}
+  .hero .sub{font-size:18px;color:#c9dccf;margin:14px 0 0;max-width:34ch}
+  .capa-wrap{position:relative;display:grid;place-items:center;padding:26px 0 8px}
+  .capa-wrap:before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(227,178,60,.35),transparent 65%);filter:blur(10px)}
+  .capa{position:relative;width:58%;max-width:280px;border-radius:6px 12px 12px 6px;
+        box-shadow:-10px 0 0 -4px #12301d, 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
+        transform:perspective(900px) rotateY(-14deg) rotateX(3deg);transition:transform .4s}
+  .capa:hover{transform:perspective(900px) rotateY(-4deg)}
+  .badge{position:absolute;right:8%;top:30px;width:86px;height:86px;border-radius:50%;background:var(--gold);color:var(--forest-d);display:grid;place-items:center;text-align:center;
+         font-weight:900;font-size:13px;line-height:1.05;transform:rotate(10deg);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .badge b{display:block;font-size:24px}
+  .comprar{position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:16px;margin:8px 0 0;backdrop-filter:blur(6px)}
+  .preco-linha{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:12px;color:#fff}
+  .preco-linha s{color:#9cb8a6;font-size:16px}
+  .preco-linha b{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--gold)}
+  .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px;font-size:13px;font-weight:600;color:#c9dccf}
+  .hero-fim{height:84px}
 
-  /* como funciona */
-  .passo{display:flex;gap:14px;align-items:flex-start}
-  .passo b.n{flex:0 0 40px;height:40px;border-radius:12px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:18px}
+  /* ============ MOTIVOS ============ */
+  .motivos{display:grid;gap:12px;margin-top:-30px;position:relative;z-index:2}
+  .motivo{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+  .motivo .ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--mint)}
+  .motivo:nth-child(2) .ic{background:var(--gold-s)}
+  .motivo h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .motivo p{color:var(--mut);font-size:15px;margin-top:2px}
 
-  /* módulos */
-  details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;margin-bottom:10px}
-  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
-  summary::-webkit-details-marker{display:none}
-  summary:after{content:"+";color:var(--ac);font-size:22px;line-height:1}
-  details[open] summary:after{content:"–"}
-  details ul{margin:12px 0 0;padding-left:20px;color:var(--mut)}
+  /* ============ TESTE ============ */
+  .teste{background:var(--mint)}
+  .quiz{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-top:6px}
+  .quiz .pergunta{font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+  .quiz .pergunta span{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-bottom:8px}
+  .ce{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .ce button{font:inherit;font-weight:900;font-size:22px;height:62px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .15s}
+  .ce button small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+  .ce button:hover{border-color:var(--leaf)}
+  .q.ok .sel{background:#e3f5e9;border-color:var(--green);color:var(--green)}
+  .q.err .sel{background:#fbe7e5;border-color:var(--red);color:var(--red)}
+  .q.ok .ce button:not(.sel),.q.err .ce button:not(.sel){opacity:.45}
+  .exp{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper);color:var(--mut);animation:sobe .3s ease}
+  .res{display:block;font-size:17px;margin-bottom:4px}
+  .q.ok .res{color:var(--green)} .q.err .res{color:var(--red)}
+  .exp-cta{margin-top:14px;animation:sobe .3s ease}
+  @keyframes sobe{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  /* bônus */
-  .bonus{background:#e8f3ea}
-  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:24px -20px 8px;padding-left:20px;padding-right:20px}
-  .shots figure{flex:0 0 78%;max-width:300px;margin:0;scroll-snap-align:center}
-  .shots img{border-radius:18px;border:1px solid var(--bd);box-shadow:0 10px 24px rgba(23,66,46,.12)}
-  .shots figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
-  .valor{display:inline-block;background:var(--card);border:1px dashed var(--ac);border-radius:12px;padding:8px 14px;font-weight:700;color:var(--ac)}
-
-  /* para quem */
-  .sim li,.nao li{margin:8px 0}
-  .sim h3{color:var(--ac)} .nao h3{color:#a33}
-
-  /* depoimentos */
-  blockquote{margin:0;font-size:17px}
-  blockquote footer{margin-top:10px;color:var(--mut);font-size:14px}
-
-  /* oferta */
-  .oferta{background:var(--dark);color:#eaf6ee;text-align:center}
-  .oferta h2{color:#fff}
-  .oferta .card{background:#fff;color:var(--tx);text-align:left;margin:24px 0}
-  .oferta .card ul{list-style:none;padding:0}
-  .oferta .card li{margin:8px 0}
-  .de{text-decoration:line-through;color:var(--mut)}
-  .preco{font-size:44px;font-weight:900;color:var(--ac);letter-spacing:-.03em;line-height:1.1;margin:6px 0}
-  .garantia{display:flex;gap:14px;align-items:center;text-align:left;color:#c7dfcf;margin-top:22px}
-  .garantia b.selo{flex:0 0 64px;height:64px;border-radius:50%;border:3px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-size:20px;text-align:center;line-height:1}
-  .garantia b.selo small{display:block;font-size:10px}
-
-  footer.rod{padding:30px 0 100px;text-align:center;color:var(--mut);font-size:14px}
-
-  /* barra fixa no celular */
-  .fixa{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(243,246,241,.96);backdrop-filter:blur(8px);border-top:1px solid var(--bd);transform:translateY(110%);transition:transform .25s;z-index:10}
-  .fixa.on{transform:none}
-  .fixa .btn{padding:14px;font-size:17px}
-  @media(min-width:900px){.fixa{display:none}}
-
-  /* marcador de conteúdo a preencher (remover quando tudo estiver preenchido) */
-  .preencher{background:var(--warns);color:var(--warn);border-radius:6px;padding:0 4px;font-weight:700}
-  .capa{width:72%;max-width:300px;margin:28px auto 4px;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.35);transform:rotate(-2deg)}
-  .shots figure{flex-basis:85%;max-width:360px}
-  .crono{list-style:none;padding:0;margin:0}
-  .crono li{padding:9px 0;border-bottom:1px solid var(--bd)}
-  .crono li:last-child{border:0}
-  .crono b{display:inline-block;min-width:96px;color:var(--ac)}
-  .quiz{display:grid;gap:12px;margin-top:18px}
-  .ce{display:flex;gap:10px}
-  .ce button{flex:1;font:inherit;font-weight:800;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
-  .q.ok .sel{background:#dcfce7;border-color:#15803d;color:#15803d}
-  .q.err .sel{background:#ffe3e3;border-color:#c92a2a;color:#c92a2a}
-  .q.ok .res{color:#15803d} .q.err .res{color:#c92a2a}
-  .exp{margin:12px 0 0;color:var(--mut)}
-  .placar{margin-top:14px;border:2px solid var(--ac)}
-  .cmp{display:grid;gap:12px}
-  @media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
-  .cmp ul{padding-left:20px;margin:0}
-  .cmp li{margin:8px 0}
-  .cmp .destaque{border:2px solid var(--ac);background:#f2faf4}
-  .nao-t{color:#a33} .sim-t{color:var(--ac)}
-  .oferta .item{padding:10px 0;border-bottom:1px solid var(--bd)}
-  .oferta .item b{display:block}
-  .oferta .item span{color:var(--mut);font-size:15px}
-  .bonus-item{background:#fff8e6;border-radius:12px;padding:12px!important;border:1px dashed #E0A526!important;margin-top:10px}
-  .fecho{border:2px solid var(--ac);text-align:center}
-  .fecho h2{font-size:24px}
-  .curta{padding:36px 0}
-  .curta h2{font-size:24px}
-  .curta .btn{margin-top:18px}
-  .hero{padding:28px 0 36px}
-  .hero h1{font-size:clamp(30px,8vw,44px)}
-  .hero .capa{width:42%;max-width:190px;margin:14px auto}
-  .preco-hero{text-align:center;margin-bottom:12px;color:#fff}
-  .preco-hero .de{color:#9fbfac;text-decoration:line-through;margin-right:6px}
-  .preco-hero b{font-size:30px;color:var(--lime)}
-  .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:14px;font-size:14px;color:#c7dfcf}
-  .tres{display:grid;gap:10px}
-  .tres div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
-  .tres b{display:block}
-  .tres span{color:var(--mut);font-size:15px}
+  /* ============ POR DENTRO ============ */
   .normas{display:flex;flex-wrap:wrap;gap:8px}
-  .normas span{background:var(--acs);color:var(--ac);font-weight:700;font-size:13px;padding:6px 10px;border-radius:999px}
-  .shots{margin-top:16px}
-  .prints figure{flex-basis:70%;max-width:280px}
-  .ce{display:flex;gap:10px}
-  .ce button{flex:1;font:inherit;font-weight:800;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
-  .q.ok .sel{background:#dcfce7;border-color:#15803d;color:#15803d}
-  .q.err .sel{background:#ffe3e3;border-color:#c92a2a;color:#c92a2a}
-  .q.ok .res{color:#15803d} .q.err .res{color:#c92a2a}
-  .exp{margin:12px 0 0;color:var(--mut)}
-  .oferta .item{padding:10px 0;border-bottom:1px solid var(--bd)}
-  .bonus-item{background:#fff8e6;border-radius:12px;padding:12px!important;border:1px dashed #E0A526!important;margin-top:10px}
-  .oferta .card{margin:16px 0}
-  footer.rod{padding:24px 0 110px}
-  .fixa{display:block!important}
+  .normas span{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+  .normas span b{color:var(--leaf)}
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:6px 20px 18px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots figure{flex:0 0 82%;max-width:380px;margin:0;scroll-snap-align:center}
+  .shots img{border-radius:16px;background:#fff;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .shots figcaption{font-size:14px;font-weight:600;color:var(--mut);margin-top:10px}
+  .dica{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+
+  /* ============ OFERTA ============ */
+  .oferta{background:var(--forest);color:#eaf3ec;position:relative;overflow:hidden}
+  .oferta:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 0,rgba(227,178,60,.18),transparent 70%)}
+  .oferta .wrap{position:relative}
+  .oferta h2{color:#fff;text-align:center}
+  .ticket{background:var(--card);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+  .ticket-topo{background:var(--gold);color:var(--forest-d);text-align:center;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px}
+  .ticket-corpo{padding:22px}
+  .lista{list-style:none;padding:0;margin:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-weight:700}
+  .lista li:before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:1px}
+  .lista li.bonus{border:0;margin-top:10px;padding:14px;border-radius:14px;background:var(--gold-s);outline:1.5px dashed var(--gold)}
+  .lista li.bonus:before{content:"🎁";background:none;font-size:18px}
+  .lista li small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+  .valor{text-align:center;margin:22px 0 16px}
+  .valor .de{color:var(--mut);font-size:15px}
+  .valor .por{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--forest);margin:6px 0 4px}
+  .valor .obs{color:var(--mut);font-size:14px}
+  .pulsa{animation:pulsa 2.4s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{box-shadow:0 2px 0 var(--gold-d),0 10px 24px rgba(227,178,60,.35)}50%{box-shadow:0 2px 0 var(--gold-d),0 10px 34px rgba(227,178,60,.7)}}
+  .pagto{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:12px;font-weight:600;color:var(--mut)}
+  .garantia{display:flex;gap:16px;align-items:center;margin-top:24px}
+  .selo{flex:0 0 78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1;
+        background:conic-gradient(from 0deg,var(--gold),#f3d27a,var(--gold),#b8861a,var(--gold));color:var(--forest-d);font-weight:900;font-size:26px;
+        box-shadow:0 0 0 4px rgba(227,178,60,.25)}
+  .selo small{display:block;font-size:10px;letter-spacing:.1em}
+  .garantia p{color:#c9dccf;font-size:15px}
+  .garantia b{color:#fff}
+
+  /* ============ PRINTS ============ */
+  .prints figure{flex-basis:68%;max-width:300px}
+
+  /* ============ FAQ ============ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:box-shadow .2s}
+  details[open]{box-shadow:var(--shadow)}
+  summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";flex:0 0 28px;height:28px;border-radius:50%;background:var(--mint);color:var(--forest);display:grid;place-items:center;font-size:18px;transition:transform .2s}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{padding:0 18px 16px;color:var(--mut)}
+
+  footer{padding:24px 0 120px;text-align:center;color:var(--mut);font-size:13px}
+
+  /* ============ BARRA FIXA ============ */
+  .fixa{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:12px;
+        background:var(--forest-d);color:#fff;border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);
+        transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .fixa.on{transform:none}
+  .fixa .info{flex:1;line-height:1.15;min-width:0}
+  .fixa .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fixa .info span{font-size:16px;font-weight:900;color:var(--gold)}
+  .fixa .btn{width:auto;min-height:48px;font-size:16px;padding:10px 18px;border-radius:14px;box-shadow:none}
+
+  .preencher{background:#fff3cd;color:#9a5b00;border-radius:6px;padding:0 4px}
+
+  /* ============ COMPUTADOR ============ */
+  @media (min-width:880px){
+    section{padding:72px 0}
+    .hero{padding-top:36px}
+    .hero .grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+    .hero .sub{font-size:20px}
+    .comprar{max-width:440px;margin-top:28px}
+    .preco-linha{justify-content:flex-start}
+    .selos{justify-content:flex-start}
+    .capa{width:78%}
+    .hero-fim{height:110px}
+    .motivos{grid-template-columns:repeat(3,1fr);margin-top:-56px}
+    .motivo{flex-direction:column}
+    .teste .wrap,.faq .wrap{max-width:720px}
+    .shots{margin:26px 0 0;padding:6px 0 18px}
+    .shots figure{flex-basis:31%}
+    .oferta .wrap{max-width:560px}
+    .cta-row .btn,.teste .btn{max-width:420px;margin:0 auto}
+    .fixa{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<!-- ============ TOPO: tudo o que importa em uma tela ============ -->
+<!-- ============ TOPO ============ -->
 <header class="hero">
   <div class="wrap">
-    <div class="tag">Concurso de Engenheiro Agrônomo · MAPA · INDEA</div>
-    <h1>Legislação de defesa vegetal <em>em 11 páginas.</em></h1>
-    <p>As 7 normas que caem, as pegadinhas da banca e 20 questões C/E comentadas.</p>
-    <img class="capa" src="img/capa.jpg" alt="Capa do Resumão de Defesa Agropecuária" width="600" height="848">
-    <div class="preco-hero"><span class="de js-preco-de preencher">R$ [PREENCHER]</span> <b class="js-preco preencher">R$ [PREENCHER]</b></div>
-    <a class="btn js-checkout" href="#oferta">Quero o Resumão<small>PDF na hora</small></a>
-    <div class="selos"><span>⚡ Acesso imediato</span><span>🛡 Garantia de 7 dias</span><span>🔒 Kiwify</span></div>
+    <div class="marca"><i>§</i> Resumão de Defesa Agropecuária</div>
+    <div class="grid">
+      <div>
+        <span class="chip">Engenheiro Agrônomo · MAPA · INDEA</span>
+        <h1>Legislação de defesa vegetal <em>em 11 páginas.</em></h1>
+        <p class="sub">As 7 normas que caem, as pegadinhas da banca e 20 questões C/E comentadas.</p>
+        <div class="comprar">
+          <div class="preco-linha"><s class="js-preco-de preencher">R$ [PREENCHER]</s><b class="js-preco preencher">R$ [PREENCHER]</b></div>
+          <a class="btn js-checkout" id="hero-btn" href="#oferta">Quero o Resumão<small>PDF na hora</small></a>
+          <div class="selos"><span>⚡ Acesso imediato</span><span>🛡 Garantia 7 dias</span><span>🔒 Kiwify</span></div>
+        </div>
+      </div>
+      <div class="capa-wrap">
+        <img class="capa" src="img/capa.jpg" alt="Capa do Resumão de Defesa Agropecuária" width="600" height="848">
+        <div class="badge"><div><b>20</b>questões C/E</div></div>
+      </div>
+    </div>
   </div>
+  <div class="hero-fim"></div>
 </header>
 
-<!-- ============ POR QUE COMPRAR, EM 3 LINHAS ============ -->
-<section class="curta">
+<!-- ============ MOTIVOS ============ -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="tres">
-      <div><b>⏱ Revise em dias</b><span>Não em semanas lendo lei.</span></div>
-      <div><b>⚠ Pegadinhas marcadas</b><span>15 ou 30 dias? Central ou intermediária?</span></div>
-      <div><b>✅ Atualizado</b><span>Já com a Lei 14.785/2023 de agrotóxicos.</span></div>
+    <div class="motivos">
+      <div class="motivo"><div class="ic">⏱</div><div><h3>Revise em dias</h3><p>Não em semanas lendo o texto da lei.</p></div></div>
+      <div class="motivo"><div class="ic">⚠</div><div><h3>Pegadinhas marcadas</h3><p>15 ou 30 dias? Central ou intermediária? Está tudo apontado.</p></div></div>
+      <div class="motivo"><div class="ic">✅</div><div><h3>Atualizado</h3><p>Já com a nova Lei de Agrotóxicos (14.785/2023).</p></div></div>
     </div>
-    <a class="btn js-checkout" href="#oferta">Quero revisar mais rápido</a>
+    <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero revisar mais rápido</a></div>
   </div>
 </section>
 
-<!-- ============ TESTE DE 10 SEGUNDOS ============ -->
-<section class="bonus curta" id="teste">
+<!-- ============ TESTE ============ -->
+<section class="teste" id="teste">
   <div class="wrap">
-    <div class="tag">Teste de 10 segundos</div>
-    <div class="card q" data-r="E">
-      <p><b>Certo ou errado?</b> Pela Lei 14.785/2023, quem registra agrotóxico é o órgão federal de saúde.</p>
-      <div class="ce"><button type="button" data-v="C">C</button><button type="button" data-v="E">E</button></div>
-      <p class="exp" hidden><b class="res"></b> Quem registra é a agricultura (arts. 4º e 5º). É esse tipo de troca que derruba candidato, e o Resumão marca cada uma.</p>
+    <span class="eyebrow">Teste de 10 segundos</span>
+    <h2 style="margin-top:10px">Você cairia nessa?</h2>
+    <div class="quiz q" data-r="E">
+      <p class="pergunta"><span>Certo ou errado?</span>Pela Lei 14.785/2023, quem registra agrotóxico é o órgão federal de saúde.</p>
+      <div class="ce"><button type="button" data-v="C">C<small>CERTO</small></button><button type="button" data-v="E">E<small>ERRADO</small></button></div>
+      <div class="exp" hidden><b class="res"></b>Quem registra é a agricultura (arts. 4º e 5º). A saúde só avalia o risco toxicológico. É esse tipo de troca que derruba candidato, e o Resumão marca cada uma.</div>
       <a class="btn js-checkout exp-cta" href="#oferta" hidden>Quero todas as pegadinhas</a>
     </div>
   </div>
 </section>
 
-<!-- ============ PÁGINAS (só olhar) ============ -->
-<section class="curta">
+<!-- ============ POR DENTRO ============ -->
+<section>
   <div class="wrap">
-    <h2>Veja por dentro</h2>
+    <span class="eyebrow">Por dentro</span>
+    <h2 style="margin-top:10px">7 normas. Uma página cada.</h2>
     <div class="normas">
-      <span>Lei 8.171/1991 · SUASA</span><span>Decreto 24.114/1934</span><span>Lei 14.785/2023 · Agrotóxicos</span><span>Lei 10.711/2003 · Sementes</span><span>Lei 9.972/2000 · Classificação</span><span>Lei 6.894/1980 · Fertilizantes</span><span>Lei 14.515/2022 · Autocontrole</span>
+      <span><b>Lei 8.171/91</b> · SUASA</span><span><b>Dec. 24.114/34</b> · Sanidade vegetal</span><span><b>Lei 14.785/23</b> · Agrotóxicos</span><span><b>Lei 10.711/03</b> · Sementes</span><span><b>Lei 9.972/00</b> · Classificação</span><span><b>Lei 6.894/80</b> · Fertilizantes</span><span><b>Lei 14.515/22</b> · Autocontrole</span>
     </div>
     <div class="shots" aria-label="Páginas do Resumão">
       <figure><img src="img/mapa.jpg" alt="Página O mapa das normas" loading="lazy" width="600" height="525"><figcaption>O mapa das normas</figcaption></figure>
@@ -213,59 +255,72 @@
       <figure><img src="img/agrotoxicos.jpg" alt="Página sobre a Lei de Agrotóxicos" loading="lazy" width="600" height="525"><figcaption>Lei 14.785/2023</figcaption></figure>
       <figure><img src="img/questoes.jpg" alt="Página de questões" loading="lazy" width="600" height="525"><figcaption>20 questões C/E</figcaption></figure>
     </div>
-    <a class="btn js-checkout" href="#oferta">Quero o Resumão completo</a>
+    <p class="dica">↔ Arraste para ver mais páginas</p>
+    <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero o Resumão completo</a></div>
   </div>
 </section>
 
 <!-- ============ PRINTS DE ALUNOS ============
      Só aparece quando houver prints reais na lista PRINTS (fim da página).
      Salve as imagens em apostila/img/prints/ -->
-<section class="curta" id="prints" hidden>
+<section id="prints" hidden style="padding-top:0">
   <div class="wrap">
-    <h2>Quem já estudou com o Resumão</h2>
+    <span class="eyebrow">Quem já estudou</span>
+    <h2 style="margin-top:10px">O que estão dizendo</h2>
     <div class="shots prints" id="prints-lista"></div>
-    <a class="btn js-checkout" href="#oferta">Quero o meu também</a>
+    <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero o meu também</a></div>
   </div>
 </section>
 
 <!-- ============ OFERTA ============ -->
-<section class="oferta curta" id="oferta">
+<section class="oferta" id="oferta">
   <div class="wrap">
     <h2>Você leva hoje</h2>
-    <div class="card">
-      <div class="item"><b>📘 Resumão: 7 normas em 11 páginas</b></div>
-      <div class="item"><b>⚠ Caixas de pegadinhas</b></div>
-      <div class="item"><b>✅ 20 questões C/E + gabarito comentado</b></div>
-      <div class="item bonus-item"><b>🎁 Bônus: cronograma de 14 dias no planner Talhão</b></div>
-      <div style="text-align:center;margin-top:16px">
-        <p style="margin:0" class="mut">De <span class="de js-preco-de preencher">R$ [PREENCHER]</span> por</p>
-        <div class="preco js-preco preencher">R$ [PREENCHER]</div>
+    <div class="ticket">
+      <div class="ticket-topo">Oferta de lançamento</div>
+      <div class="ticket-corpo">
+        <ul class="lista">
+          <li><div>Resumão: 7 normas em 11 páginas<small>PDF para ler no celular ou imprimir</small></div></li>
+          <li><div>Caixas de pegadinhas<small>Os detalhes que a banca troca</small></div></li>
+          <li><div>20 questões C/E + gabarito comentado<small>Com a página para revisar cada erro</small></div></li>
+          <li class="bonus"><div>Bônus: cronograma de 14 dias no Talhão<small>Planner gratuito com roteiro até a prova</small></div></li>
+        </ul>
+        <div class="valor">
+          <div class="de">De <s class="js-preco-de preencher">R$ [PREENCHER]</s> por</div>
+          <div class="por js-preco preencher">R$ [PREENCHER]</div>
+          <div class="obs">Pagamento único · sem mensalidade</div>
+        </div>
+        <a class="btn js-checkout pulsa" href="#">Quero meu Resumão agora<small>Acesso imediato pelo e-mail</small></a>
+        <div class="pagto"><span>💳 Cartão</span><span>⚡ Pix</span><span>🔒 Kiwify</span></div>
       </div>
-      <a class="btn js-checkout" href="#">Quero meu Resumão agora<small>Pagamento único · PDF na hora</small></a>
     </div>
     <div class="garantia">
-      <b class="selo">7<small>DIAS</small></b>
-      <p style="margin:0"><b style="color:#fff">Risco zero.</b> Não gostou em 7 dias? A Kiwify devolve 100%, sem perguntas.</p>
+      <div class="selo"><div>7<small>DIAS</small></div></div>
+      <p><b>Risco zero.</b> Não gostou em 7 dias? A Kiwify devolve 100% do valor, sem perguntas.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ CURTO ============ -->
-<section class="curta">
+<!-- ============ FAQ ============ -->
+<section class="faq">
   <div class="wrap">
-    <h2>Dúvidas rápidas</h2>
-    <details><summary>11 páginas é suficiente?</summary><p class="mut" style="margin-top:12px">É a proposta: só o que cai, com as pegadinhas e questões para treinar. Para revisar rápido, menos é mais.</p></details>
-    <details><summary>Serve para o meu concurso?</summary><p class="mut" style="margin-top:12px">Serve para provas de defesa agropecuária que cobram legislação de defesa vegetal de agrônomo, como MAPA e INDEA. Confira as normas no seu edital.</p></details>
-    <details><summary>Como recebo?</summary><p class="mut" style="margin-top:12px">Na hora, por e-mail, pela Kiwify. Abre no celular.</p></details>
-    <a class="btn js-checkout" href="#oferta" style="margin-top:20px">Garantir meu Resumão</a>
+    <span class="eyebrow">Dúvidas rápidas</span>
+    <h2 style="margin-top:10px">Antes de comprar</h2>
+    <details><summary>11 páginas é suficiente?</summary><p>É a proposta: só o que cai, com as pegadinhas e questões para treinar. Para revisar rápido, menos é mais.</p></details>
+    <details><summary>Serve para o meu concurso?</summary><p>Serve para provas de defesa agropecuária que cobram legislação de defesa vegetal de agrônomo, como MAPA e INDEA. Confira as normas no seu edital.</p></details>
+    <details><summary>Como recebo?</summary><p>Na hora, por e-mail, pela Kiwify. Abre no celular.</p></details>
+    <div class="cta-row"><a class="btn js-checkout" href="#oferta">Garantir meu Resumão</a></div>
   </div>
 </section>
 
-<footer class="rod">
+<footer>
   <div class="wrap">Resumão de Defesa Agropecuária · <span id="ano"></span><br>Material independente, sem vínculo com o MAPA, o INDEA ou bancas. Não substitui a lei nem o edital.</div>
 </footer>
 
-<div class="fixa on" id="fixa"><a class="btn js-checkout" href="#oferta">Quero o Resumão <span class="js-preco-fixa"></span></a></div>
+<div class="fixa" id="fixa">
+  <div class="info"><b>Resumão de Defesa Agropecuária</b><span class="js-preco-fixa">Garantia de 7 dias</span></div>
+  <a class="btn js-checkout" href="#oferta">Quero</a>
+</div>
 
 <script>
   // ▼ Preencha aqui
@@ -285,7 +340,7 @@
   }
   preenche(".js-preco", PRECO);
   preenche(".js-preco-de", PRECO_DE);
-  if (PRECO) document.querySelector(".js-preco-fixa").textContent = "· " + PRECO;
+  if (PRECO) document.querySelector(".js-preco-fixa").textContent = PRECO;
   document.getElementById("ano").textContent = new Date().getFullYear();
 
   if (PRINTS.length) {
@@ -307,25 +362,21 @@
         var certo = b.dataset.v === q.dataset.r;
         q.classList.add(certo ? "ok" : "err");
         b.classList.add("sel");
-        q.querySelector(".res").textContent = certo ? "Acertou: é Errado." : "Caiu na pegadinha: é Errado.";
+        q.querySelector(".res").textContent = certo ? "Acertou! O item é Errado." : "Caiu na pegadinha: o item é Errado.";
         q.querySelector(".exp").hidden = false;
         q.querySelector(".exp-cta").hidden = false;
       };
     });
   });
 
-  // Barra de compra fixa: aparece sempre, some só na oferta
+  // Barra de compra fixa: aparece quando o botão do topo sai da tela e some na oferta
   var fixa = document.getElementById("fixa");
   var oferta = document.getElementById("oferta");
-  var heroBtn = document.querySelector(".hero .btn");
-  function atualiza() {
-    var r = oferta.getBoundingClientRect();
-    var naOferta = r.top < innerHeight && r.bottom > 0;
-    var h = heroBtn.getBoundingClientRect();
-    var heroBtnVisivel = h.top < innerHeight && h.bottom > 0;
-    fixa.classList.toggle("on", !naOferta && !heroBtnVisivel);
-  }
+  var heroBtn = document.getElementById("hero-btn");
+  function visivel(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+  function atualiza() { fixa.classList.toggle("on", !visivel(oferta) && !visivel(heroBtn)); }
   addEventListener("scroll", atualiza, { passive: true });
+  addEventListener("resize", atualiza);
   atualiza();
 </script>
 </body>
