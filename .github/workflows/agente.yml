@@ -79,12 +79,13 @@ jobs:
         if: steps.cfg.outputs.pronto == 'sim'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KIWIFY_TOKEN: ${{ secrets.KIWIFY_TOKEN }}
           SEGREDO_SESSAO: ${{ secrets.SEGREDO_SESSAO }}
         run: |
           python3 - > /tmp/segredos.json <<'PY'
           import json, os
-          print(json.dumps({k: os.environ[k] for k in ("ANTHROPIC_API_KEY", "KIWIFY_TOKEN", "SEGREDO_SESSAO") if os.environ.get(k)}))
+          print(json.dumps({k: os.environ[k] for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "KIWIFY_TOKEN", "SEGREDO_SESSAO") if os.environ.get(k)}))
           PY
           npx wrangler secret bulk /tmp/segredos.json
           rm /tmp/segredos.json

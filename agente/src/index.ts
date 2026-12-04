@@ -8,17 +8,21 @@
  *   GET  /status                 Diz se o servidor está configurado (sem expor segredos).
  *
  * O texto da apostila fica no KV (chave "apostila"), fora do repositório público.
+ * A IA é escolhida pela variável PROVEDOR: "cloudflare" (padrão, grátis), "gemini" ou "claude".
  */
 import Anthropic from "@anthropic-ai/sdk";
 
 export interface Env {
   AGENTE: KVNamespace;
-  ANTHROPIC_API_KEY: string;
+  AI: Ai;
+  PROVEDOR: string; // cloudflare (grátis, padrão) | gemini (grátis com chave do Google) | claude (pago)
+  ANTHROPIC_API_KEY?: string;
+  GEMINI_API_KEY?: string;
   KIWIFY_TOKEN: string;
   SEGREDO_SESSAO: string;
   ORIGENS: string; // origens liberadas no CORS, separadas por vírgula
-  MODELO: string;
-  ESFORCO: string; // low | medium | high
+  MODELO: string; // vazio = modelo padrão do provedor
+  ESFORCO: string; // só Claude: low | medium | high
   LIMITE_DIARIO: string; // perguntas por comprador por dia
 }
 
@@ -182,6 +186,110 @@ function validaMensagens(v: unknown): Mensagem[] | null {
   return out;
 }
 
+/* ---------- provedores de IA ---------- */
+
+class ErroCota extends Error {}
+
+/** Lê um corpo SSE e devolve o JSON de cada linha "data:". */
+async function* linhasSSE(corpo: ReadableStream<Uint8Array>): AsyncGenerator<any> {
+  const leitor = corpo.pipeThrough(new TextDecoderStream()).getReader();
+  let resto = "";
+  for (;;) {
+    const { value, done } = await leitor.read();
+    if (done) break;
+    resto += value;
+    const linhas = resto.split("\n");
+    resto = linhas.pop() || "";
+    for (const l of linhas) {
+      const d = l.trim();
+      if (!d.startsWith("data:")) continue;
+      const v = d.slice(5).trim();
+      if (!v || v === "[DONE]") continue;
+      try {
+        yield JSON.parse(v);
+      } catch {
+        /* linha incompleta: ignora */
+      }
+    }
+  }
+}
+
+/** Cloudflare Workers AI: grátis até 10 mil "neurons" por dia, sem outra conta. */
+async function* viaCloudflare(env: Env, sistema: string, mensagens: Mensagem[]): AsyncGenerator<string> {
+  const modelo = (env.MODELO || "@cf/google/gemma-4-26b-a4b-it") as any;
+  let corpo: any;
+  try {
+    corpo = await env.AI.run(modelo, {
+      messages: [{ role: "system", content: sistema }, ...mensagens],
+      max_tokens: 2048,
+      stream: true,
+    });
+  } catch (e) {
+    if (/neuron|limit|quota|429|4006/i.test(String(e))) throw new ErroCota(String(e));
+    throw e;
+  }
+  for await (const ev of linhasSSE(corpo as ReadableStream<Uint8Array>)) {
+    // Modelos antigos mandam { response }, os novos mandam o formato da OpenAI.
+    const t = ev?.response ?? ev?.choices?.[0]?.delta?.content;
+    if (typeof t === "string") yield t;
+  }
+}
+
+/** Google Gemini: camada grátis com chave do AI Studio (o Google pode usar os dados para treinar). */
+async function* viaGemini(env: Env, sistema: string, mensagens: Mensagem[]): AsyncGenerator<string> {
+  const modelo = env.MODELO || "gemini-flash-latest";
+  const r = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:streamGenerateContent?alt=sse`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY || "" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sistema }] },
+        contents: mensagens.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: { maxOutputTokens: 4096 },
+      }),
+    },
+  );
+  if (r.status === 429) throw new ErroCota(await r.text());
+  if (!r.ok || !r.body) throw new Error(`Gemini ${r.status}: ${await r.text()}`);
+  for await (const ev of linhasSSE(r.body)) {
+    for (const parte of ev?.candidates?.[0]?.content?.parts || []) {
+      if (typeof parte.text === "string" && !parte.thought) yield parte.text;
+    }
+  }
+}
+
+/** Claude (pago): melhor qualidade; use quando as vendas pagarem a conta. */
+async function* viaClaude(env: Env, apostila: string, mensagens: Mensagem[]): AsyncGenerator<string> {
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const stream = client.beta.messages.stream({
+    model: env.MODELO || "claude-opus-5-5",
+    max_tokens: 16000,
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default", // se o modelo recusar por engano, a API tenta outro modelo na mesma chamada
+    output_config: { effort: (env.ESFORCO as "low" | "medium" | "high") || "low" },
+    system: [
+      { type: "text", text: INSTRUCOES },
+      // Bloco fixo e grande: fica em cache e sai bem mais barato a partir da 2ª pergunta.
+      { type: "text", text: `<apostila>\n${apostila}\n</apostila>`, cache_control: { type: "ephemeral" } },
+    ],
+    messages: mensagens,
+  });
+  let escreveu = false;
+  for await (const ev of stream) {
+    if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") {
+      escreveu = true;
+      yield ev.delta.text;
+    }
+  }
+  const final = await stream.finalMessage();
+  if (final.stop_reason === "refusal" && !escreveu) {
+    yield "Não consigo responder essa pergunta. Tente reformular focando no conteúdo do concurso.";
+  } else if (final.stop_reason === "max_tokens") {
+    yield "\n\n(Resposta cortada por ser longa demais. Peça para eu continuar.)";
+  }
+}
+
 async function perguntar(req: Request, env: Env, h: Record<string, string>, ctx: ExecutionContext): Promise<Response> {
   const corpo: any = await req.json().catch(() => ({}));
   const email = await leToken(corpo.token, env);
@@ -202,20 +310,13 @@ async function perguntar(req: Request, env: Env, h: Record<string, string>, ctx:
 
   ctx.waitUntil(env.AGENTE.put(chaveUso, String(usadas + 1), { expirationTtl: 3 * 86400 }));
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const stream = client.beta.messages.stream({
-    model: env.MODELO || "claude-opus-5-5",
-    max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default", // se o modelo recusar por engano, a API tenta outro modelo na mesma chamada
-    output_config: { effort: (env.ESFORCO as "low" | "medium" | "high") || "low" },
-    system: [
-      { type: "text", text: INSTRUCOES },
-      // Bloco fixo e grande: fica em cache e sai bem mais barato a partir da 2ª pergunta.
-      { type: "text", text: `<apostila>\n${apostila}\n</apostila>`, cache_control: { type: "ephemeral" } },
-    ],
-    messages: mensagens,
-  });
+  const sistema = `${INSTRUCOES}\n\n<apostila>\n${apostila}\n</apostila>`;
+  const geradores: Record<string, () => AsyncGenerator<string>> = {
+    cloudflare: () => viaCloudflare(env, sistema, mensagens),
+    gemini: () => viaGemini(env, sistema, mensagens),
+    claude: () => viaClaude(env, apostila, mensagens),
+  };
+  const gerar = geradores[env.PROVEDOR] || geradores.cloudflare;
 
   const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
   const escritor = writable.getWriter();
@@ -223,21 +324,23 @@ async function perguntar(req: Request, env: Env, h: Record<string, string>, ctx:
     (async () => {
       let escreveu = false;
       try {
-        for await (const ev of stream) {
-          if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") {
-            escreveu = true;
-            await escritor.write(enc.encode(ev.delta.text));
-          }
+        for await (const pedaco of gerar()) {
+          if (!pedaco) continue;
+          escreveu = true;
+          await escritor.write(enc.encode(pedaco));
         }
-        const final = await stream.finalMessage();
-        if (final.stop_reason === "refusal" && !escreveu) {
-          await escritor.write(enc.encode("Não consigo responder essa pergunta. Tente reformular focando no conteúdo do concurso."));
-        } else if (final.stop_reason === "max_tokens") {
-          await escritor.write(enc.encode("\n\n(Resposta cortada por ser longa demais. Peça para eu continuar.)"));
-        }
+        if (!escreveu) await escritor.write(enc.encode("Não consegui responder agora. Tente reformular a pergunta."));
       } catch (e) {
-        console.error("erro na API:", e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : e);
-        await escritor.write(enc.encode((escreveu ? "\n\n" : "") + "⚠️ Deu um erro ao gerar a resposta. Tente de novo em instantes."));
+        console.error("erro ao gerar:", e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : String(e));
+        const cota = e instanceof ErroCota;
+        await escritor.write(
+          enc.encode(
+            (escreveu ? "\n\n" : "") +
+              (cota
+                ? "⚠️ O tutor atingiu o limite gratuito de hoje. Tente de novo mais tarde ou amanhã."
+                : "⚠️ Deu um erro ao gerar a resposta. Tente de novo em instantes."),
+          ),
+        );
       } finally {
         await escritor.close();
       }
@@ -271,7 +374,8 @@ export default {
       if (req.method === "GET" && url.pathname === "/status") {
         return json(
           {
-            chave_api: !!env.ANTHROPIC_API_KEY,
+            provedor: env.PROVEDOR || "cloudflare",
+            chave_ia: env.PROVEDOR === "claude" ? !!env.ANTHROPIC_API_KEY : env.PROVEDOR === "gemini" ? !!env.GEMINI_API_KEY : true,
             token_kiwify: !!env.KIWIFY_TOKEN,
             segredo_sessao: !!env.SEGREDO_SESSAO,
             apostila: !!(await env.AGENTE.get("apostila")),
