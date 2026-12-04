@@ -1,0 +1,24 @@
+name = "talhao-agente"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# O ID é preenchido automaticamente pelo workflow .github/workflows/agente.yml
+[[kv_namespaces]]
+binding = "AGENTE"
+id = "PREENCHIDO_NO_DEPLOY"
+
+# Workers AI (IA grátis da própria Cloudflare)
+[ai]
+binding = "AI"
+
+[vars]
+ORIGENS = "https://ngszin.github.io"
+# cloudflare = grátis, sem outra conta | gemini = grátis com chave do Google | claude = pago
+PROVEDOR = "cloudflare"
+MODELO = ""          # vazio = padrão do provedor
+ESFORCO = "low"      # só para claude
+LIMITE_DIARIO = "10"
+
+# Segredos (definidos no deploy, nunca no repositório):
+# KIWIFY_TOKEN, SEGREDO_SESSAO e, se usar, GEMINI_API_KEY ou ANTHROPIC_API_KEY

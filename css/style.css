@@ -1229,3 +1229,29 @@ body.wl-open { overflow: hidden; }
 .stack-form.editing { border-left: 4px solid var(--ac); padding-left: 10px; }
 .tr-item.editing, .fn-item.editing { background: var(--acs); border-radius: 10px; }
 .tr-item .x, .fn-item .x { flex: none; }
+
+/* Tutor do Resumão */
+.tu-login-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.tu-login-form input { flex: 1; min-width: 200px; font: inherit; color: var(--tx); background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; padding: 9px 10px; }
+.tu-msg-erro { background: var(--errs); color: var(--err); border-radius: 10px; padding: 8px 10px; font-size: 0.9rem; margin-bottom: 8px; }
+.tu-lista { display: flex; flex-direction: column; gap: 8px; max-height: 58vh; min-height: 180px; overflow-y: auto; padding: 4px 2px 8px; }
+.tu-vazio { text-align: center; padding: 24px 8px 8px; }
+.tu-bolha { max-width: 88%; padding: 9px 12px; border-radius: 14px; line-height: 1.45; font-size: 0.95rem; overflow-wrap: anywhere; }
+.tu-bolha p { margin: 0 0 6px; }
+.tu-bolha p:last-child { margin-bottom: 0; }
+.tu-bolha ul, .tu-bolha ol { margin: 4px 0 6px; padding-left: 20px; }
+.tu-bolha code { background: var(--acs); border-radius: 4px; padding: 0 4px; }
+.tu-eu { align-self: flex-end; background: var(--ac); color: var(--bg); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.tu-ia { align-self: flex-start; background: var(--acs); color: var(--tx); border-bottom-left-radius: 4px; }
+.tu-pensando { color: var(--mut); font-style: italic; }
+.tu-pensando i { animation: tu-pisca 1.2s infinite; font-style: normal; }
+.tu-pensando i:nth-child(2) { animation-delay: 0.2s; }
+.tu-pensando i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tu-pisca { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.tu-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.tu-sugestoes button { text-align: left; }
+.tu-form { display: flex; gap: 8px; align-items: flex-end; }
+.tu-form textarea { flex: 1; resize: none; min-height: 44px; }
+@media (max-width: 420px) {
+  .tabs button { font-size: 0.8rem; padding: 9px 2px; }
+}
